@@ -133,10 +133,10 @@ Browsers, database clients, Proxifier, Clash and similar tools can point to this
 Switch on "Server resource monitor" in **Settings → Extensions** to see the **CPU / GPU, memory and disk** usage of the current tab's server live in the bottom right corner of the window (refreshed every 2 seconds, highlighted when usage is high). The panel is semi-transparent and does not get in the way, follows tab switches, and stops collecting as soon as you switch it off. Works with Linux servers (GPU requires `nvidia-smi` from the NVIDIA driver); it only reads system information and leaves no files on the server.
 
 ### Local API (scripts / automation / AI agents)
-**Settings → Local API** shows the address and lets you copy the access token (enabled by default, listening on this computer only at `127.0.0.1:18765`). Other programs use the hosts, jump hosts and credentials configured in RAMT directly over HTTP:
+**Settings → Local API** shows the address and lets you copy the access token (enabled by default, listening on this computer only at `127.0.0.1:18765`). Other programs use the hosts, jump hosts and credentials configured in RAMT directly over HTTP. Programs on this computer don't even need to copy the token: while RAMT runs, it writes the address and token to `~/.ramt/api.json`, readable only by the current OS user:
 
 ```bash
-TOKEN=...   # Settings → Local API → Copy token
+TOKEN=$(jq -r .token ~/.ramt/api.json)   # or: Settings → Local API → Copy token
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18765/api/v1/hosts
 ```
 
@@ -144,7 +144,9 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18765/api/v1/hosts
 - Completely separate from the window: the API uses its own connections and jobs, never takes over or interrupts the sessions in the window, and never shows prompts there - the host fingerprint confirmation on first connect and unsaved passwords are provided in the API requests themselves.
 - In Settings you can switch the API off, change the port or open it to the LAN (`0.0.0.0`); changes apply immediately.
 
-All endpoints and error codes are described by the OpenAPI 3.1 document, readable with the token: `http://127.0.0.1:18765/api/v1/openapi.json`.
+The full API reference is installed with the app: in **Settings → Local API → API reference**, click **Open** to read curl examples, parameters and real responses for every endpoint in your browser, or **Markdown file** to get the same content as Markdown, ready to hand to an AI agent. The machine-readable OpenAPI 3.1 document is served at `http://127.0.0.1:18765/api/v1/openapi.json` and can be imported into tools such as Postman or Apifox.
+
+**Let an AI agent deploy your backend and frontend**: RAMT comes with the agent skill ramt-deploy (standard Agent Skills layout). In **Settings → Local API → Agent skill**, click **Open folder**, copy the whole folder into your agent's skill directory - no configuration needed - then describe the task in one sentence, e.g. "build the backend service and release it to the lib directory of /opt/myapp on test-01, back it up and restart the service" or "build the frontend and publish it to the nginx on test-01". The agent looks at the directories, scripts and nginx configuration on the server, shows you a deployment checklist to confirm, then deploys: a backend is uploaded, backed up, restarted with the project's own stop and start scripts and checked; a frontend build is uploaded, the old site backed up, environment files on the server kept, the site directory switched in one step and the page checked. If the new version fails, the previous one is restored.
 
 ### Registration
 - Without registration you can save **1 connection profile** (jump hosts count too); everything after opening a connection - terminal, File view, remote desktop, uploads and downloads, proxy tunnels, server resource monitor, Local API - works fully.
@@ -195,7 +197,7 @@ On macOS use `⌘` instead of `Ctrl`.
 
 ### Passwords and private keys are kept by the operating system's credential protection
 
-- Saved SSH passwords, private keys, key passphrases, remote desktop passwords and the Local API token are all encrypted by the operating system's credential protection: Windows DPAPI, macOS Keychain, Linux Secret Service (GNOME Keyring / KWallet).
+- Saved SSH passwords, private keys, key passphrases, remote desktop passwords and the Local API token are all encrypted by the operating system's credential protection: Windows DPAPI, macOS Keychain, Linux Secret Service (GNOME Keyring / KWallet). While the Local API runs, its token is also written to `~/.ramt/api.json` in your home directory (readable only by the current OS user) so local scripts work without configuration; switch this off under **Settings → Local API → Token for local programs** and the file is deleted.
 - The encrypted data is kept only in RAMT's data folder on this computer. Only the same operating system user on this computer can decrypt it; copied to another computer or user account it cannot be read.
 - **Private keys are not stored separately**: RAMT never creates, copies or saves private key files of its own and never changes your original key file. Key content loaded from a file is kept only in the encrypted form described above.
 - Never written to disk in plain text, and never written to logs, configuration or temporary files. Private keys are only used on this computer to sign the SSH authentication; the key itself is never sent to a server or anywhere else.
@@ -213,7 +215,7 @@ On macOS use `⌘` instead of `Ctrl`.
 |---|---|
 | Host fingerprints | Must be confirmed on first connect; a change shows a red warning and is refused by default; fingerprints in imported files are always ignored |
 | Remote desktop | RDP only goes through the SSH tunnel; the temporary local port listens on `127.0.0.1` only and accepts nothing but its own session; the TLS certificate is confirmed on first use and changes are warned about; the RDP password is stored encrypted, never logged and not included in connection exports |
-| Local API | Listens on `127.0.0.1` only by default; every request needs the access token (stored encrypted, can be regenerated at any time, the old token stops working immediately); requests from web pages are refused. When opened to the LAN (`0.0.0.0`) traffic is unencrypted, so only use that on trusted networks; switch the API off in Settings when you don't need it |
+| Local API | Listens on `127.0.0.1` only by default; every request needs the access token (stored encrypted, can be regenerated at any time, the old token stops working immediately; while the API runs it is also written to `~/.ramt/api.json`, readable only by the current OS user, for local scripts - can be switched off in Settings); no endpoint hands out the token; requests from web pages are refused. When opened to the LAN (`0.0.0.0`) traffic is unencrypted, so only use that on trusted networks; switch the API off in Settings when you don't need it |
 | Registration code | Stored in the local database and verified offline (signature and expiry) every time it is used; not included in connection exports, and importing a backup never overwrites it |
 
 ---
