@@ -154,6 +154,8 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18765/api/v1/hosts
 
 完整的接口文档随软件一起安装：在 **设置 → 本地 API → 接口文档** 中点「打开文档」，在浏览器中查看每个接口的 curl 示例、参数和真实响应；点「Markdown 文件」可以拿到内容相同的 Markdown 版，方便直接交给 AI Agent。机器可读的 OpenAPI 3.1 描述在 `http://127.0.0.1:18765/api/v1/openapi.json`，可导入 Postman、Apifox 等工具。
 
+可以直接运行的示例在 [docs/example/ramt-agent-examples](docs/example/ramt-agent-examples/)：`curl-example.sh` 按名称找到 RAMT 中的连接，建立会话、执行一条命令并输出结果，最后关闭会话；`ramt-deploy.md` 是一份交给 AI Agent 照着执行的部署清单模板，填好服务器、路径和启停命令即可使用。
+
 **让 AI Agent 帮你发布后端和前端**：RAMT 附带 Agent 技能 ramt-deploy（标准的 Agent Skills 结构）。在 **设置 → 本地 API → Agent 技能** 中点「打开文件夹」，把整个文件夹复制到所用 Agent 的技能目录，不需要任何配置，然后用一句话描述任务，例如「把后端服务打包，发布到 test-01 上 /opt/myapp 的 lib 目录，做好备份后重启服务」或「把前端打包发布到 test-01 的 nginx 上」。Agent 会自己查看服务器上的目录、脚本和 nginx 配置，列出部署清单请你确认，再执行：后端依次上传、备份、调用项目自己的停止和启动脚本、确认启动成功；前端上传构建结果、备份旧站点、保留服务器上的环境配置文件、一次性切换站点目录并确认页面已是新版本。新版本有问题时自动还原旧版本。
 
 ### 注册
