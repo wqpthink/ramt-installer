@@ -2,308 +2,300 @@
 
 # RAMT
 
-**简体中文** · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-**一个连接，一个窗口：终端和文件，左右并排。**
+**One connection. One window. Terminal and files side by side.**
 
-跨平台 SSH 终端 + SFTP 文件管理工具 · Windows / macOS / Linux
+Cross-platform SSH client & SFTP file manager · Windows / macOS / Linux
 
-终端 · SFTP · 远程桌面（RDP） · 跳板机 · SOCKS5 / HTTP 隧道 · 服务器资源监控 · 供脚本和 AI Agent 调用的本地 API
+Terminal · SFTP · Remote Desktop (RDP) · Jump Hosts · SOCKS5 / HTTP Tunnels · Server Monitor · Local API for Scripts & AI Agents
 
-🔒 **数据只保存在你的电脑上** · 不上传、不收集 · 密码和私钥由操作系统凭据机制加密保管
+🔒 **Your data stays on your computer** · nothing uploaded, nothing collected · passwords and private keys encrypted by the operating system's credential protection
 
-[![Release](https://img.shields.io/github/v/release/wqpthink/ramt-installer?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/wqpthink/ramt-installer/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/wqpthink/ramt-installer/total?label=%E4%B8%8B%E8%BD%BD)](https://github.com/wqpthink/ramt-installer/releases)
+[![Release](https://img.shields.io/github/v/release/wqpthink/ramt-installer)](https://github.com/wqpthink/ramt-installer/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/wqpthink/ramt-installer/total)](https://github.com/wqpthink/ramt-installer/releases)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
 ![Arch](https://img.shields.io/badge/arch-x64%20%7C%20arm64-blue)
-[![Data](https://img.shields.io/badge/%E6%95%B0%E6%8D%AE-%E4%BB%85%E4%BF%9D%E5%AD%98%E5%9C%A8%E6%9C%AC%E6%9C%BA-brightgreen)](#-数据与密钥安全)
+[![Data](https://img.shields.io/badge/data-stays%20on%20your%20computer-brightgreen)](#-data-and-key-security)
 
-[下载](#-下载) · [快速上手](#-三步上手) · [功能](#-功能一览) · [数据安全](#-数据与密钥安全) · [常见问题](#-常见问题) · [更新日志](https://github.com/wqpthink/ramt-installer/releases) · [许可协议](#-许可协议)
+[Download](#-download) · [Get started](#-get-started-in-three-steps) · [Features](#-features) · [Data security](#-data-and-key-security) · [FAQ](#-faq) · [Changelog](https://github.com/wqpthink/ramt-installer/releases) · [License](#-license-agreement)
 
 </div>
 
-同一个 Tab 里，交互式 SSH 终端和 SFTP 文件管理共用一条连接；需要图形界面时，还可以经这条 SSH 连接直接打开服务器的远程桌面（RDP），内嵌在 Tab 里，服务器不用对外开放 3389 端口。为开发、运维和系统管理员打造：跳板机（ProxyJump）、一个端口同时提供 SOCKS5 和 HTTP 代理、拖拽上传下载、服务器资源监控，以及本地 REST / WebSocket API，让脚本和 AI Agent 直接使用你已配置好的主机。
-
-<!--
-  截图建议（放到 docs/images/ 后取消注释）：
-  1. main.png      —— 同一 Tab 左边终端、右边文件列表的分屏主界面
-  2. drag-out.gif  —— 选中远程文件拖到桌面
-  3. tunnel.png    —— 设置 → 代理隧道
-<p align="center"><img src="docs/images/main.png" width="900" alt="RAMT 主界面" /></p>
--->
+RAMT puts an interactive SSH terminal and an SFTP file manager in the same tab, sharing one connection; when you need a graphical interface, the same SSH connection also opens the server's remote desktop (RDP), embedded in a tab, without exposing port 3389. Built for developers, DevOps engineers and system administrators: SSH jump hosts (ProxyJump), SOCKS5 and HTTP proxy on a single port, drag-and-drop transfers, server resource monitoring, and a local REST / WebSocket API that lets scripts and AI agents use the hosts you have already configured.
 
 ---
 
-## 为什么是 RAMT
+## Why RAMT
 
-- 🔒 **数据只在你的电脑上**：严格禁止获取任何私有数据，没有服务器、不上传任何东西。密码和私钥只交给操作系统的凭据安全机制（Windows DPAPI / macOS 钥匙串 / Linux Secret Service）加密保管，绝不明文落盘，也不另存私钥文件；服务器指纹变化时红色警告并默认拒绝连接。详见 [数据与密钥安全](#-数据与密钥安全)。
-- 🪟 **终端与资源同屏**：同一个 Tab 里左边 Terminal、右边资源区，比例随意拖。不用再像 **PuTTY + WinSCP**、**Xshell + Xftp** 那样开两个软件、配两份连接。
-- 🪜 **跳板机只配一次**：给目标主机设置好跳板链路（最多 5 级）后，直接点目标主机就能连上；终端、文件、传输、代理隧道、远程桌面全部自动经过跳板。
-- 🖥️ **远程桌面也走 SSH**：对已配置好的 SSH 主机（包括经过跳板机的）直接「打开远程桌面」，服务器的图形桌面（Linux 的 GNOME 远程桌面、xrdp，或 Windows 远程桌面）就嵌在 Tab 里，可与资源区并排。RDP 流量全程走 SSH 隧道，服务器不用对外开放 3389 端口，电脑上也不用另装远程桌面客户端。
-- 🌐 **一个端口，两种代理**：通过 SSH 访问内网时，同一个本地端口同时提供 **SOCKS5** 和 **HTTP** 代理 —— 浏览器、`curl`、`HTTPS_PROXY`、只认 HTTP 代理的老工具都能直接用。
-- 🤖 **脚本和 AI Agent 也能用**：内置 HTTP API（REST + WebSocket，默认只监听本机，也可开放给局域网），外部程序可以直接使用 RAMT 已配置好的主机、跳板机和凭据来执行命令、操作终端、读写文件和上传下载，指纹确认和密码都通过 API 完成，不需要有人守在界面前。
-- 📊 **服务器状态一眼可见**：窗口右下角实时显示当前服务器的 CPU / GPU、内存、磁盘使用率（Linux 服务器），切换 Tab 自动跟随。
-- 🔗 **一台主机只配一次**：终端、文件浏览、上传下载、远程桌面共用同一条 SSH 连接，密码只输一次。服务器会话数不够时自动补一条连接，也不会再问你密码。
-- 🖱️ **拖进来上传，拖出去下载**：从资源管理器 / 访达拖文件进来即上传；选中远程文件直接拖到桌面即下载（系统原生拖拽，不是"另存为"对话框）。
-- ♻️ **关了再开，一切还在**：Tab 顺序、分屏比例、文件所在目录全部恢复，并自动重新连接。
-- 🧘 **没有多余的东西**：没有账号、没有云、没有广告、没有侧边栏，数据只在你的电脑里。
+- 🔒 **Your data stays on your computer**: strictly no access to any private data, no server, nothing uploaded. Passwords and private keys are encrypted and kept only by the operating system's credential protection (Windows DPAPI / macOS Keychain / Linux Secret Service), never written to disk in plain text and never saved as separate key files; a changed server fingerprint shows a red warning and the connection is refused by default. See [Data and key security](#-data-and-key-security).
+- 🪟 **Terminal and files in one view**: Terminal on the left, files on the right, in the same tab, with a draggable split. No more two programs and two sets of connections like **PuTTY + WinSCP** or **Xshell + Xftp**.
+- 🪜 **Jump hosts, set up once**: give a target host its jump host chain (up to 5 hops) and just click the target to connect; terminal, files, transfers, proxy tunnels and remote desktop all go through the jump hosts automatically.
+- 🖥️ **Remote desktop over SSH too**: choose "Open Remote Desktop" on a configured SSH host (jump hosts included) and the server's graphical desktop (GNOME Remote Desktop or xrdp on Linux, or Windows Remote Desktop) opens embedded in a tab, next to the File view if you like. RDP travels through the SSH tunnel, so the server does not expose port 3389 and you need no separate remote desktop client.
+- 🌐 **One port, two proxies**: when you reach an internal network through SSH, the same local port serves both **SOCKS5** and **HTTP** proxy - browsers, `curl`, `HTTPS_PROXY` and old tools that only speak HTTP proxy all work directly.
+- 🤖 **Usable by scripts and AI agents**: a built-in HTTP API (REST + WebSocket, listening on this computer only by default, optionally on the LAN) lets other programs use the hosts, jump hosts and credentials configured in RAMT to run commands, drive terminals, read and write files, and upload or download. Fingerprint confirmation and passwords are handled through the API, so nobody has to watch the window.
+- 📊 **Server status at a glance**: the bottom right corner shows live CPU / GPU, memory and disk usage of the current server (Linux servers) and follows tab switches.
+- 🔗 **Configure a host once**: the terminal, file browser, uploads, downloads and remote desktop share one SSH connection, so you enter the password once. When the server runs out of sessions, RAMT opens another connection without asking for the password again.
+- 🖱️ **Drag in to upload, drag out to download**: drag files from File Explorer / Finder to upload; select remote files and drag them to the desktop to download (native drag and drop, not a "Save as" dialog).
+- ♻️ **Close and reopen, everything is still there**: tab order, split ratio and the current folders are restored and reconnected automatically.
+- 🧘 **Nothing extra**: no account, no cloud, no ads, no sidebar - your data stays on your computer.
 
 ---
 
-## 📦 下载
+## 📦 Download
 
-前往 **[Releases 页面](https://github.com/wqpthink/ramt-installer/releases/latest)** 下载最新版本（`x.y.z` 为版本号）。每个平台都提供「安装版」和「绿色版」，并区分 x64 与 ARM64：
+Get the latest version from the **[Releases page](https://github.com/wqpthink/ramt-installer/releases/latest)** (`x.y.z` is the version). Every platform has an installer and a portable version, for x64 and ARM64:
 
-| 系统 | 安装版（推荐） | 绿色版（免安装） |
+| System | Installer (recommended) | Portable (no installation) |
 |---|---|---|
-| **Windows 10 / 11**（x64） | `RAMT-x.y.z-win-x64-setup.exe` | `RAMT-x.y.z-win-x64-portable.zip`（解压后运行其中的 `RAMT.exe`；数据保存在同一文件夹的 `ramt-data/`，整个文件夹可放 U 盘随身带） |
-| **Windows on ARM**（如骁龙笔记本） | `RAMT-x.y.z-win-arm64-setup.exe` | `RAMT-x.y.z-win-arm64-portable.zip` |
-| **macOS**（Apple 芯片，M 系列） | `RAMT-x.y.z-mac-arm64.dmg` | `RAMT-x.y.z-mac-arm64.zip` |
-| **macOS**（Intel） | `RAMT-x.y.z-mac-x64.dmg` | `RAMT-x.y.z-mac-x64.zip` |
-| **Linux**（x64，Debian / Ubuntu 等） | `RAMT-x.y.z-linux-amd64.deb` | `RAMT-x.y.z-linux-x86_64.AppImage`（数据保存在同目录 `ramt-data/`） |
-| **Linux**（ARM64） | `RAMT-x.y.z-linux-arm64.deb` | `RAMT-x.y.z-linux-arm64.AppImage` |
+| **Windows 10 / 11** (x64) | `RAMT-x.y.z-win-x64-setup.exe` | `RAMT-x.y.z-win-x64-portable.zip` (unpack it and run `RAMT.exe` inside; data is kept in `ramt-data/` in the same folder, so the whole folder can live on a USB drive) |
+| **Windows on ARM** (e.g. Snapdragon laptops) | `RAMT-x.y.z-win-arm64-setup.exe` | `RAMT-x.y.z-win-arm64-portable.zip` |
+| **macOS** (Apple silicon, M series) | `RAMT-x.y.z-mac-arm64.dmg` | `RAMT-x.y.z-mac-arm64.zip` |
+| **macOS** (Intel) | `RAMT-x.y.z-mac-x64.dmg` | `RAMT-x.y.z-mac-x64.zip` |
+| **Linux** (x64, Debian / Ubuntu etc.) | `RAMT-x.y.z-linux-amd64.deb` | `RAMT-x.y.z-linux-x86_64.AppImage` (data is kept in `ramt-data/` next to it) |
+| **Linux** (ARM64) | `RAMT-x.y.z-linux-arm64.deb` | `RAMT-x.y.z-linux-arm64.AppImage` |
 
-**自动更新**：Windows 安装版和 Linux AppImage 发现新版本后可以在应用内一键更新；macOS、deb 和 Windows 绿色版会打开下载页，下载新版本覆盖安装即可，数据不受影响（Windows 绿色版把新的 zip 解压到原来的文件夹覆盖，`ramt-data/` 会保留）。
+**Updates**: the Windows installer version and the Linux AppImage update with one click inside the app; macOS, deb and the Windows portable version open the download page - install the new version over the old one, your data is kept (for the Windows portable version, unpack the new zip over the old folder; `ramt-data/` stays).
 
-> **首次运行提示**（当前安装包尚未进行代码签名）
-> - **Windows**：若出现「Windows 已保护你的电脑」，点击 **更多信息 → 仍要运行**。公司电脑的杀毒软件可能会拦截，请联系 IT 放行。
-> - **Windows 绿色版**：先把 zip 完整解压到一个文件夹（例如 D:\Tools\RAMT），再运行其中的 RAMT.exe；不要在压缩包里直接双击运行。
-> - **macOS**：把 RAMT 拖进「应用程序」后打开；若提示"无法验证开发者"，前往 **系统设置 → 隐私与安全性**，点击 **仍要打开**。若提示"已损坏，无法打开"，在终端执行 `xattr -dr com.apple.quarantine /Applications/RAMT.app` 后再打开。
-> - **Linux deb**：`sudo apt install ./RAMT-x.y.z-linux-amd64.deb`（ARM64 换成对应文件）。
-> - **Linux AppImage**：先执行 `chmod +x RAMT-*.AppImage`，再双击或在终端运行。
-
----
-
-## 🚀 三步上手
-
-1. **新增连接**：点击顶部的连接按钮（或按 `Ctrl+T`），在面板工具栏点「新增连接」，填写主机、用户名，选择密码或私钥认证。
-2. **打开**：双击连接即可打开终端；右键可选择「打开终端」「打开资源」或「打开远程桌面」。
-3. **分屏**：在 Tab 里按 `Ctrl+Shift+F` 显示资源视图、`Ctrl+Shift+T` 显示终端视图 —— 两者同时打开就是左右分屏。
-
-首次连接某台服务器时会显示它的主机指纹，确认后即被记住。
+> **First start** (the packages are not code-signed yet)
+> - **Windows**: if "Windows protected your PC" appears, click **More info → Run anyway**. Antivirus software on company computers may block it; ask your IT department to allow it.
+> - **Windows portable**: first unpack the whole zip into a folder (e.g. `D:\Tools\RAMT`), then run `RAMT.exe` inside it; don't start it from within the zip.
+> - **macOS**: drag RAMT into "Applications" and open it; if macOS says the developer cannot be verified, open **System Settings → Privacy & Security** and click **Open Anyway**. If it says the app "is damaged and can't be opened", run `xattr -dr com.apple.quarantine /Applications/RAMT.app` in Terminal and open it again.
+> - **Linux deb**: `sudo apt install ./RAMT-x.y.z-linux-amd64.deb` (use the ARM64 file on ARM64).
+> - **Linux AppImage**: run `chmod +x RAMT-*.AppImage` first, then double-click it or start it from a terminal.
 
 ---
 
-## ✨ 功能一览
+## 🚀 Get started in three steps
 
-### 连接管理
-- 多级分组，拖拽排序与移动；模糊搜索，连接再多也能秒找。
-- 密码 / 私钥认证，私钥支持 **OpenSSH、PEM、PPK（PuTTY）** 格式和带口令的私钥；也支持服务器的键盘交互式认证。
-- 密码可以不保存，连接时再询问。
-- **跳板机（ProxyJump）**：连接方式选「通过跳板机连接」，从已有连接中按顺序选择跳板机（最多 5 级，可调整顺序、直接新建或编辑跳板机）。每一级使用各自的认证信息和主机指纹；多台目标主机可共用同一台跳板机；连接失败时会指出是哪一台出了问题。仍被使用的跳板机不能删除。
-- 「打开终端」「打开资源」默认每次新建 Tab；希望切换到已打开的 Tab 时，在 **设置 → 连接 → 连接行为** 勾选「终端和资源复用已打开的标签」。
-- 导入 / 导出连接配置，换电脑一键迁移（含分组结构）。
+1. **New connection**: click the connections button at the top (or press `Ctrl+T`), click "New connection" in the panel toolbar, enter host and user name and choose password or private key authentication.
+2. **Open**: double-click a connection to open its terminal; right-click for "Open Terminal", "Open File" or "Open Remote Desktop".
+3. **Split view**: in a tab, `Ctrl+Shift+F` shows the File view and `Ctrl+Shift+T` the Terminal view - with both open you get the side-by-side split.
 
-### 终端
-- 多 Tab，当前 Tab 一眼可辨；Tab 太多时自动收进右侧下拉列表。
-- 单独缩放当前终端字号（`Ctrl +` / `Ctrl -` / `Ctrl+滚轮`），不影响其他 Tab。
-- 终端内搜索、链接可点击、完整 Unicode 与中文宽字符支持。
-- 右键「在资源中打开当前目录」：资源区直接跳到 Shell 当前所在的目录（Linux 服务器；其他系统需要 Shell 通过 OSC 7 报告目录），服务器限制每个连接的会话数时也能打开。
-- 大量输出（如 `tail -f`、编译日志）不卡界面：内置背压控制，持续输出逐行实时到达；拖动分屏或调整窗口大小时，vim、top 等全屏程序不会反复重绘。
-- 默认使用系统文字渲染，字形与 IDE 一致；可在设置中切换 GPU 加速。
-- 可设置字体、字号、光标样式、回滚行数、浅色 / 深色 / 跟随系统主题。
+The first time you connect to a server, RAMT shows its host fingerprint; once you confirm it, it is remembered.
 
-### 资源区（SFTP 文件管理）
-- 浏览、新建、重命名、删除、复制 / 剪切 / 粘贴、显示隐藏文件、复制路径。
-- 文本与图片快速预览。
-- 「在此目录打开终端」；把文件拖到终端即插入其路径。
-- 上传文件或整个文件夹，下载到指定目录或直接拖到桌面。
-- 传输面板：进度、取消、重试；大文件流式分块传输，不占内存；下载先写临时文件，完成后才改名，不会留下半截文件。
-- 同名冲突时可选择覆盖 / 跳过 / 保留两者。
+---
 
-### 远程桌面（RDP）
-在连接的右键菜单或操作列表中选择 **打开远程桌面**，第一次填写 RDP 用户名、密码（默认地址 `127.0.0.1:3389`，即 SSH 主机本机的 RDP 服务），之后直接打开。
+## ✨ Features
 
-- **经由 SSH**：RDP 连接通过这台主机已有的 SSH 连接（含跳板机）转发，与终端、资源区共用同一条连接，关闭远程桌面 Tab 只结束它自己。
-- **内嵌显示**：远程桌面在独立 Tab 中，可以和资源区左右分屏（文件上传下载继续用资源区）；不同主机的远程桌面可以同时打开，同一台主机只有一个远程桌面 Tab，再次「打开远程桌面」会回到它，不会重复连接。
-- **操作**：鼠标（左 / 右 / 中键、滚轮、拖动）、键盘（快捷键、F1-F12、方向键等）。点击画面后键盘完全归远程桌面：所有按键都发送到远程，`Ctrl+W`、`Ctrl+Tab` 等也不会操作 RAMT，点工具栏按钮也不会把键盘拿走。中文等输入默认使用远程桌面自己的输入法；需要用本机输入法时打开工具栏的「本机输入法」开关，输入的文字以 Unicode 发送。Win 键、`Alt+Tab`、`Ctrl+Alt+Del` 会先被本机系统拦截：全屏时直接发送给远程（系统允许时），窗口模式下用工具栏「发送组合键」发送。
-- **全屏与分辨率**：全屏（`Ctrl+Alt+Enter`）、适应窗口 / 实际尺寸；「适应窗口」时画面始终铺满显示区域（保持宽高比），主窗口最大化或全屏后随之放大；分辨率可选「适应窗口（自动）」或 1024×768 至 1920×1080，服务器支持时窗口大小变化后在线调整为新的分辨率（画面最清晰），不支持时先按窗口缩放显示，并提示重新连接后按新的窗口大小显示；高分屏自动按缩放比例设置。
-- **工具栏不占画面**：工具栏浮在远程桌面顶部，连接后显示几秒就自动收起，画面占满整个 Tab；把鼠标移到远程桌面顶边，或直接往上移过顶边，工具栏立即滑出，移开后自动收起。未连接时工具栏一直显示。
-- **剪贴板**：服务器支持时，本机和远程桌面之间共享文字剪贴板（不传文件）。
-- **安全**：连接使用 TLS（支持 NLA 网络级身份验证），服务器证书首次连接时确认、变化时警告；RDP 密码由系统安全存储加密保存，可选择不保存。
-- **断线与重连**：显示连接状态与错误原因，SSH 断开或服务器结束会话时标记为已断开，可一键重新连接；重启 RAMT 后远程桌面 Tab 会恢复，但要点「连接」才会连接。
-- **服务器要求**：远端需要已经运行 RDP 服务（GNOME 远程桌面、xrdp 或 Windows 远程桌面），RAMT 不会在服务器上安装或修改任何东西。
+### Connections
+- Nested groups, drag and drop to sort and move; fuzzy search finds a connection instantly, however many you have.
+- Password / private key authentication; private keys in **OpenSSH, PEM and PPK (PuTTY)** format, including keys with a passphrase; keyboard-interactive authentication is supported too.
+- Passwords can be left unsaved and asked for when connecting.
+- **Jump hosts (ProxyJump)**: choose "Through jump hosts" as the connection mode and pick jump hosts from your existing connections in order (up to 5, reorderable; jump hosts can be created or edited right there). Every hop uses its own credentials and host fingerprint; several targets can share a jump host; when a connection fails, RAMT tells you which host failed. Jump hosts still in use cannot be deleted.
+- "Open Terminal" and "Open File" open a new tab each time by default; to switch to an open tab instead, tick "Reuse open Terminal and File tabs" in **Settings → Connection → Connection behavior**.
+- Import / export connections to move to another computer in one step (including the group structure).
 
-### SSH 隧道（动态端口转发，等同 `ssh -D`）
-在 **设置 → 代理隧道** 中添加：选择经由哪个连接、监听地址和端口。只要该连接有打开的会话，隧道就自动生效：
+### Terminal
+- Multiple tabs, the current one easy to spot; when there are too many, they move into a drop-down list on the right.
+- Zoom the font of the current terminal only (`Ctrl +` / `Ctrl -` / `Ctrl+mouse wheel`), other tabs stay as they are.
+- Search in the terminal, clickable links, full Unicode and CJK wide-character support.
+- Right-click "Open current folder in files": the file view goes straight to the folder the shell is in (Linux servers; on other systems the shell has to report its folder with OSC 7), also on servers that limit the number of sessions per connection.
+- Heavy output (such as `tail -f` or build logs) does not freeze the window: built-in back-pressure keeps continuous output arriving line by line in real time; dragging the split or resizing the window does not make full-screen programs such as vim or top redraw again and again.
+- System text rendering by default, the same glyphs as your IDE; GPU acceleration can be switched on in Settings.
+- Font, font size, cursor style, scrollback lines and light / dark / system theme are configurable.
+
+### File view (SFTP file manager)
+- Browse, create, rename, delete, copy / cut / paste, show hidden files, copy path.
+- Quick preview of text and images.
+- "Open terminal here"; drag a file onto the terminal to insert its path.
+- Upload files or whole folders; download to a chosen folder or drag straight to the desktop.
+- Transfer panel: progress, cancel, retry; large files are streamed in chunks without using much memory; downloads go to a temporary file that is renamed only when complete, so no half-written files are left behind.
+- On name conflicts choose overwrite / skip / keep both.
+
+### Remote desktop (RDP)
+Choose **Open Remote Desktop** in a connection's context menu or action list. The first time you enter the RDP user name and password (the default address is `127.0.0.1:3389`, the RDP service on the SSH host itself); afterwards it opens directly.
+
+- **Through SSH**: the RDP connection is forwarded through the host's existing SSH connection (jump hosts included) and shares it with terminals and files; closing a remote desktop tab only ends that desktop.
+- **Embedded**: each remote desktop has its own tab and can be split with the File view (uploads and downloads stay in the File view); desktops of different hosts can be open at once, while a host has a single remote desktop tab - opening it again returns to that tab instead of connecting twice.
+- **Input**: mouse (left / right / middle button, wheel, drag) and keyboard (shortcuts, F1-F12, arrows...). Once you click the desktop it owns the keyboard: every key goes to the remote side, `Ctrl+W`, `Ctrl+Tab` and friends do nothing in RAMT, and clicking toolbar buttons does not take the keyboard away. Input methods (Chinese and others) are the remote desktop's own by default; switch on "Local input method" in the toolbar to type with this computer's input method, the text is then sent as Unicode. The Windows key, `Alt+Tab` and `Ctrl+Alt+Del` are taken by the local system first: in full screen they go to the remote side (when the system allows it), in a window send them with "Send keys" in the toolbar.
+- **Full screen and resolution**: full screen (`Ctrl+Alt+Enter`), fit to window / actual size; "Fit to window" always fills the view (keeping the aspect ratio) and grows with it when the main window is maximized or full screen; the resolution is "Fit to window (auto)" or 1024×768 up to 1920×1080, changed live to the new window size when the server supports it (sharpest picture), otherwise the picture is scaled to the window and a hint offers to reconnect at the new size; high-DPI screens get the matching scale factor.
+- **A toolbar that takes no room**: the toolbar floats over the top of the remote desktop; after connecting it shows for a few seconds and then slides away, so the desktop fills the whole tab. Move the pointer to the top edge of the desktop, or simply past it, to bring it back right away; it slides away again when you move off. While not connected the toolbar stays visible.
+- **Clipboard**: text clipboard shared between this computer and the remote desktop when the server supports it (no files).
+- **Security**: TLS (with Network Level Authentication), the server certificate is confirmed on first connect and a change is warned about; the RDP password is encrypted by the system's secure storage, or not saved at all if you prefer.
+- **Disconnects**: the tab shows the state and the reason of errors; when SSH drops or the server ends the session it is marked disconnected and reconnects with one click. Remote desktop tabs come back after a restart but only connect when you click "Connect".
+- **Server requirements**: an RDP service must already run on the remote side (GNOME Remote Desktop, xrdp or Windows Remote Desktop); RAMT never installs or changes anything on the server.
+
+### SSH tunnels (dynamic port forwarding, like `ssh -D`)
+Add them in **Settings → Proxy Tunnels**: choose the connection to go through, the listen address and the port. The tunnel is active whenever that connection has an open session:
 
 ```bash
-# SOCKS5（域名由远端解析）
+# SOCKS5 (host names resolved on the remote side)
 curl --proxy socks5h://127.0.0.1:1080 http://intranet.example/
-# HTTP 代理 —— 同一个端口
+# HTTP proxy - same port
 export HTTPS_PROXY=http://127.0.0.1:1080        # Linux / macOS
 $env:HTTPS_PROXY = 'http://127.0.0.1:1080'      # Windows PowerShell
 ```
 
-浏览器、数据库客户端、Proxifier、Clash 等工具同样可以指向这个端口。
+Browsers, database clients, Proxifier, Clash and similar tools can point to this port as well.
 
-### 服务器资源监控
-在 **设置 → 扩展功能** 中打开「服务器资源监控」，窗口右下角会实时显示当前 Tab 所连服务器的 **CPU / GPU、内存、磁盘** 使用情况（每 2 秒刷新，占用高时变色提醒）。面板半透明、不挡操作，切换 Tab 自动跟随，关闭开关即停止采集。支持 Linux 服务器（GPU 需安装 NVIDIA 驱动的 `nvidia-smi`），只读取系统信息，不会在服务器上留下任何文件。
+### Server resource monitor
+Switch on "Server resource monitor" in **Settings → Extensions** to see the **CPU / GPU, memory and disk** usage of the current tab's server live in the bottom right corner of the window (refreshed every 2 seconds, highlighted when usage is high). The panel is semi-transparent and does not get in the way, follows tab switches, and stops collecting as soon as you switch it off. Works with Linux servers (GPU requires `nvidia-smi` from the NVIDIA driver); it only reads system information and leaves no files on the server.
 
-### 本地 API（脚本 / 自动化 / AI Agent）
-在 **设置 → 本地 API** 中查看访问地址、复制访问令牌（默认开启，只监听本机 `127.0.0.1:18765`）。外部程序通过 HTTP 直接使用 RAMT 里已配置好的主机、跳板机和凭据。本机的程序不用手动复制令牌：RAMT 运行时把访问地址和令牌写入只有当前系统用户能读取的 `~/.ramt/api.json`，直接读取即可：
+### Local API (scripts / automation / AI agents)
+**Settings → Local API** shows the address and lets you copy the access token (enabled by default, listening on this computer only at `127.0.0.1:18765`). Other programs use the hosts, jump hosts and credentials configured in RAMT directly over HTTP. Programs on this computer don't even need to copy the token: while RAMT runs, it writes the address and token to `~/.ramt/api.json`, readable only by the current OS user:
 
 ```bash
-TOKEN=$(jq -r .token ~/.ramt/api.json)   # 或：设置 → 本地 API → 复制令牌
+TOKEN=$(jq -r .token ~/.ramt/api.json)   # or: Settings → Local API → Copy token
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18765/api/v1/hosts
 ```
 
-- 能力：主机管理、建立会话、执行命令（输出、退出码、超时、取消）、交互式终端（WebSocket）、文件浏览与读写、后台上传下载与进度事件。
-- 与界面完全隔离：API 使用自己的连接和任务，不会占用或打断界面的会话，也不会在界面弹出任何询问 —— 首次连接时的主机指纹确认、没有保存的密码，都通过 API 请求本身提供。
-- 可在设置中关闭 API、修改端口，或开放到局域网（`0.0.0.0`），修改立即生效。
+- Capabilities: host management, sessions, commands (output, exit code, timeout, cancel), interactive terminals (WebSocket), browsing, reading and writing files, background uploads and downloads with progress events.
+- Completely separate from the window: the API uses its own connections and jobs, never takes over or interrupts the sessions in the window, and never shows prompts there - the host fingerprint confirmation on first connect and unsaved passwords are provided in the API requests themselves.
+- In Settings you can switch the API off, change the port or open it to the LAN (`0.0.0.0`); changes apply immediately.
 
-完整的接口文档随软件一起安装：在 **设置 → 本地 API → 接口文档** 中点「打开文档」，在浏览器中查看每个接口的 curl 示例、参数和真实响应；点「Markdown 文件」可以拿到内容相同的 Markdown 版，方便直接交给 AI Agent。机器可读的 OpenAPI 3.1 描述在 `http://127.0.0.1:18765/api/v1/openapi.json`，可导入 Postman、Apifox 等工具。
+The full API reference is installed with the app: in **Settings → Local API → API reference**, click **Open** to read curl examples, parameters and real responses for every endpoint in your browser, or **Markdown file** to get the same content as Markdown, ready to hand to an AI agent. The machine-readable OpenAPI 3.1 document is served at `http://127.0.0.1:18765/api/v1/openapi.json` and can be imported into tools such as Postman or Apifox.
 
-可以直接运行的示例在 [docs/example/ramt-agent-examples](docs/example/ramt-agent-examples/)：`curl-example.sh` 按名称找到 RAMT 中的连接，建立会话、执行一条命令并输出结果，最后关闭会话；`ramt-deploy.md` 是一份交给 AI Agent 照着执行的部署清单模板，填好服务器、路径和启停命令即可使用。
+Ready-to-run examples are in [docs/example/ramt-agent-examples](docs/example/ramt-agent-examples/): `curl-example.sh` finds a connection by its name in RAMT, opens a session, runs a command, prints the result and closes the session; `ramt-deploy.md` is a deployment checklist template for an AI agent to follow - fill in the server, paths and stop/start commands.
 
-**让 AI Agent 帮你发布后端和前端**：RAMT 附带 Agent 技能 ramt-deploy（标准的 Agent Skills 结构）。在 **设置 → 本地 API → Agent 技能** 中点「打开文件夹」，把整个文件夹复制到所用 Agent 的技能目录，不需要任何配置，然后用一句话描述任务，例如「把后端服务打包，发布到 test-01 上 /opt/myapp 的 lib 目录，做好备份后重启服务」或「把前端打包发布到 test-01 的 nginx 上」。Agent 会自己查看服务器上的目录、脚本和 nginx 配置，列出部署清单请你确认，再执行：后端依次上传、备份、调用项目自己的停止和启动脚本、确认启动成功；前端上传构建结果、备份旧站点、保留服务器上的环境配置文件、一次性切换站点目录并确认页面已是新版本。新版本有问题时自动还原旧版本。
+**Let an AI agent deploy your backend and frontend**: RAMT comes with the agent skill ramt-deploy (standard Agent Skills layout). In **Settings → Local API → Agent skill**, click **Open folder**, copy the whole folder into your agent's skill directory - no configuration needed - then describe the task in one sentence, e.g. "build the backend service and release it to the lib directory of /opt/myapp on test-01, back it up and restart the service" or "build the frontend and publish it to the nginx on test-01". The agent looks at the directories, scripts and nginx configuration on the server, shows you a deployment checklist to confirm, then deploys: a backend is uploaded, backed up, restarted with the project's own stop and start scripts and checked; a frontend build is uploaded, the old site backed up, environment files on the server kept, the site directory switched in one step and the page checked. If the new version fails, the previous one is restored.
 
-### 注册
-- 未注册时可以保存 **1 个连接配置**（跳板机也算一个）；打开连接后的终端、资源区、远程桌面、上传下载、代理隧道、服务器资源监控、本地 API 等功能全部可用。
-- **申请注册码**：请添加腾讯微信号 **`starsealun`** 进行申请，申请时附上本机的机器码（见下一条）。
-- 注册码与电脑绑定：在 **设置 → 注册** 复制本机的**机器码**，通过微信 `starsealun` 发给作者，收到为这台电脑签发的注册码后粘贴进去，连接配置数量不限。注册码离线校验、不联网，设置页显示授权对象和到期日期（30 天内到期时醒目提示）。
-- 注册码到期或移除后恢复为未注册：已有的连接配置全部保留、照常使用，只是不能再新增。
+### Registration
+- Without registration you can save **1 connection profile** (jump hosts count too); everything after opening a connection - terminal, File view, remote desktop, uploads and downloads, proxy tunnels, server resource monitor, Local API - works fully.
+- **Apply for a registration code**: add the WeChat ID **`starsealun`** and include the machine code of your computer (see next item).
+- A registration code is bound to one computer: copy the **machine code** in **Settings → Registration**, send it to the author via WeChat `starsealun`, and paste the registration code issued for that computer; the number of connection profiles is then unlimited. Codes are verified offline, without network access; the settings page shows the licensee and the expiry date (highlighted within 30 days of expiry).
+- When a code expires or is removed, RAMT is unregistered again: existing connection profiles are all kept and keep working, you just cannot add new ones.
 
-### 其他
-- 中文 / English 界面。
-- 外观主题：深色、浅色、**柔光极光**（暖雾白为底、薄荷绿为品牌色的轻盈配色，终端同步换成深石墨的 Lumi Flow），也可以跟随系统。
-- 启动时自动检查 GitHub 上的新版本：发现新版本时直接弹出本次的更新内容，可以立即更新，也可以「稍后」或「跳过此版本」（有更新的版本时再提醒）；Windows 安装版和 Linux AppImage 一键「重启并安装」，其他版本打开下载页。
+### Other
+- Chinese / English interface.
+- Themes: Dark, Light, **Soft Aurora** (a light scheme with a warm misty white background and mint green accents; the terminal switches to the matching deep graphite Lumi Flow colors), or follow the system.
+- Checks GitHub for new versions at startup: a new version opens a window with what changed, where you can update right away, choose "Later" or "Skip this version" (newer versions are offered again); the Windows installer version and the Linux AppImage update with one click ("Restart and install"), the other versions open the download page.
 
 ---
 
-## ⌨️ 常用快捷键
+## ⌨️ Keyboard shortcuts
 
-macOS 下将 `Ctrl` 换成 `⌘`。
+On macOS use `⌘` instead of `Ctrl`.
 
-| 操作 | 快捷键 |
+| Action | Shortcut |
 |---|---|
-| 打开连接面板（新窗口） | `Ctrl+T` |
-| 关闭当前 Tab | `Ctrl+W` |
-| 切换 Tab | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
-| 显示 / 隐藏资源视图 | `Ctrl+Shift+F` |
-| 显示 / 隐藏终端视图 | `Ctrl+Shift+T` |
-| 远程桌面 全屏 / 退出全屏 | `Ctrl+Alt+Enter`（或工具栏按钮） |
-| 打开设置 | `Ctrl+,` |
-| 终端复制 / 粘贴 | `Ctrl+Shift+C` / `Ctrl+Shift+V`（有选中文本时 `Ctrl+C` 也是复制） |
-| 终端字号 放大 / 缩小 / 还原 | `Ctrl +` / `Ctrl -` / `Ctrl 0` |
-| 文件：重命名 / 删除 / 刷新 / 上级目录 | `F2` / `Delete` / `F5` / `Backspace` |
+| Open the connections panel (new window) | `Ctrl+T` |
+| Close the current tab | `Ctrl+W` |
+| Switch tabs | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
+| Show / hide the File view | `Ctrl+Shift+F` |
+| Show / hide the Terminal view | `Ctrl+Shift+T` |
+| Remote desktop full screen on / off | `Ctrl+Alt+Enter` (or the toolbar button) |
+| Open Settings | `Ctrl+,` |
+| Terminal copy / paste | `Ctrl+Shift+C` / `Ctrl+Shift+V` (`Ctrl+C` also copies when text is selected) |
+| Terminal font larger / smaller / reset | `Ctrl +` / `Ctrl -` / `Ctrl 0` |
+| Files: rename / delete / refresh / parent folder | `F2` / `Delete` / `F5` / `Backspace` |
 
-> Windows / Linux 下当光标在终端里时，`Ctrl+T`、`Ctrl+W` 会交给远程 Shell（例如 Bash 的删除单词），不会误关 Tab。点击远程桌面画面后，所有按键（包括上面的快捷键和 `Alt+F4`）都发送给远程桌面。
+> On Windows / Linux, while the cursor is in the terminal, `Ctrl+T` and `Ctrl+W` go to the remote shell (for example Bash's delete-word), so they never close a tab by accident. After you click into a remote desktop, every key (including the shortcuts above and `Alt+F4`) goes to the remote desktop.
 
 ---
 
-## 🔐 数据与密钥安全
+## 🔐 Data and key security
 
-> **RAMT 严格禁止获取用户的任何私有数据。** 所有数据只保存在你自己的电脑上，绝不上传。RAMT 没有自己的服务器，也不把数据发给作者或任何第三方。
+> **RAMT is strictly forbidden from obtaining any private data of its users.** All data stays on your own computer and is never uploaded. RAMT has no server of its own and sends no data to the author or any third party.
 
-### 一切数据只在本机
+### Everything stays on this computer
 
-- 连接配置、分组、密码、私钥、主机指纹、设置、会话布局、日志都只保存在本机的 RAMT 数据目录中（安装版：系统用户数据目录，如 `%APPDATA%\RAMT`；绿色版：程序旁的 `ramt-data/`）。
-- 没有账号、没有云同步、没有统计、没有遥测、没有崩溃上报。
-- RAMT 只在以下情况联网，而且都不会发送你的配置或凭据：
-  - **你主动发起的连接**：SSH 终端、资源区（SFTP）和远程桌面的数据，只在本机与你配置的服务器（以及你配置的跳板机）之间传输。
-  - **检查更新**：只从 GitHub 读取公开的版本信息并下载安装包；可以在 **设置 → 关于** 关闭「启动时自动检查更新」。
-- 注册码在本机离线校验，不联网。机器码只用于在本机核对注册码；只有你自己把它发给作者申请注册码时，它才会离开你的电脑。
+- Connection profiles, groups, passwords, private keys, host fingerprints, settings, session layout and logs are stored only in RAMT's data folder on this computer (installer: the system user data folder, e.g. `%APPDATA%\RAMT`; portable: `ramt-data/` next to the program).
+- No account, no cloud sync, no analytics, no telemetry, no crash reporting.
+- RAMT only goes online in these cases, and none of them sends your configuration or credentials:
+  - **Connections you open**: terminal (SSH), File view (SFTP) and remote desktop data travels only between this computer and the servers you configured (and the jump hosts you configured).
+  - **Update checks**: only public version information is read from GitHub and installers are downloaded from there; turn off "Check for updates automatically at startup" in **Settings → About**.
+- Registration codes are verified offline. The machine code is only used to check the registration code on this computer; it leaves your computer only when you send it to the author yourself to apply for a code.
 
-### 密码与私钥由操作系统凭据机制统一保管
+### Passwords and private keys are kept by the operating system's credential protection
 
-- 保存的 SSH 密码、私钥、私钥口令，以及远程桌面密码和本地 API 令牌，全部交给操作系统的凭据安全机制加密：Windows DPAPI、macOS 钥匙串、Linux Secret Service（GNOME 密钥环 / KWallet）。本地 API 运行时，令牌另外写入用户目录下的 `~/.ramt/api.json`（只有当前系统用户能读取），方便本机脚本免配置使用；不需要时在「设置 → 本地 API → 本机程序自动获取令牌」中关闭，文件随即删除。
-- 加密后的数据只保存在本机 RAMT 数据目录中。只有这台电脑上、同一个操作系统用户才能解密；复制到其他电脑或其他用户下无法读取。
-- **私钥不会被单独存储**：RAMT 不会另外生成、复制或保存任何私钥文件，也不会改动你原来的私钥文件。从文件载入的私钥内容只以上述加密形式保存。
-- 绝不以明文写入磁盘，也不会写进日志、配置文件或临时文件。私钥只在本机用于 SSH 签名认证，私钥本身从不发送给服务器或任何其他地方。
-- 系统没有可用的安全存储时（例如 Linux 没有密钥环），RAMT 一律不保存：密码每次连接时询问，私钥无法保存。在 **设置 → 安全** 把「凭据保存策略」设为「每次连接时询问密码」后，密码不再保存。
-- 在 **设置 → 安全** 可以一键「清除所有已保存凭据」。
-- 本地 API 可以用已保存的凭据建立连接，但任何接口都不会返回密码、私钥或口令。
+- Saved SSH passwords, private keys, key passphrases, remote desktop passwords and the Local API token are all encrypted by the operating system's credential protection: Windows DPAPI, macOS Keychain, Linux Secret Service (GNOME Keyring / KWallet). While the Local API runs, its token is also written to `~/.ramt/api.json` in your home directory (readable only by the current OS user) so local scripts work without configuration; switch this off under **Settings → Local API → Token for local programs** and the file is deleted.
+- The encrypted data is kept only in RAMT's data folder on this computer. Only the same operating system user on this computer can decrypt it; copied to another computer or user account it cannot be read.
+- **Private keys are not stored separately**: RAMT never creates, copies or saves private key files of its own and never changes your original key file. Key content loaded from a file is kept only in the encrypted form described above.
+- Never written to disk in plain text, and never written to logs, configuration or temporary files. Private keys are only used on this computer to sign the SSH authentication; the key itself is never sent to a server or anywhere else.
+- Without usable secure storage (e.g. Linux without a keyring) RAMT saves nothing: passwords are asked for at every connection and private keys cannot be saved. With "Ask for passwords on every connection" as the credential storage setting in **Settings → Security**, passwords are not saved.
+- **Settings → Security → Clear all saved credentials** removes them all at once.
+- The Local API can connect with saved credentials, but no endpoint ever returns a password, private key or passphrase.
 
-### 唯一的例外：你主动导出
+### The only exception: exports you make yourself
 
-- 「导出连接配置」生成的 JSON 文件为了方便迁移，**包含明文密码与私钥**（远程桌面密码不导出）。文件只写到你选择的本地位置，RAMT 不会上传它。请像对待密码本一样保管，用完后及时删除。
+- For easy migration, **files created by "Export connections" contain passwords and private keys in plain text** (remote desktop passwords are not exported). The file is written only to the local place you choose and RAMT never uploads it. Keep it as safe as a password book and delete it when you no longer need it.
 
-### 其他安全措施
+### Other safeguards
 
-| 项目 | 说明 |
+| Item | Details |
 |---|---|
-| 主机指纹 | 首次连接需确认；变化时红色警告并默认拒绝；导入文件中的指纹一律忽略 |
-| 远程桌面 | RDP 只经 SSH 隧道连接，本机临时端口只监听 `127.0.0.1` 且只接受该会话；TLS 证书首次确认、变化时警告；RDP 密码加密保存，不写日志，导出连接配置时不包含 |
-| 本地 API | 默认只监听本机 `127.0.0.1`，每个请求都需要访问令牌（加密保存，可随时重新生成，旧令牌立即失效；API 运行时另外写入只有当前系统用户能读取的 `~/.ramt/api.json`，供本机脚本使用，可在设置中关闭）；没有任何接口返回令牌；拒绝来自网页的请求。开放到局域网（`0.0.0.0`）时通信未加密，只应在可信网络中使用；不需要时可在设置中关闭 |
-| 注册码 | 保存在本机数据库中，每次使用时离线校验签名与到期日期；不随连接配置导出，导入备份也不会覆盖 |
+| Host fingerprints | Must be confirmed on first connect; a change shows a red warning and is refused by default; fingerprints in imported files are always ignored |
+| Remote desktop | RDP only goes through the SSH tunnel; the temporary local port listens on `127.0.0.1` only and accepts nothing but its own session; the TLS certificate is confirmed on first use and changes are warned about; the RDP password is stored encrypted, never logged and not included in connection exports |
+| Local API | Listens on `127.0.0.1` only by default; every request needs the access token (stored encrypted, can be regenerated at any time, the old token stops working immediately; while the API runs it is also written to `~/.ramt/api.json`, readable only by the current OS user, for local scripts - can be switched off in Settings); no endpoint hands out the token; requests from web pages are refused. When opened to the LAN (`0.0.0.0`) traffic is unencrypted, so only use that on trusted networks; switch the API off in Settings when you don't need it |
+| Registration code | Stored in the local database and verified offline (signature and expiry) every time it is used; not included in connection exports, and importing a backup never overwrites it |
 
 ---
 
-## 🤔 RAMT 适合你吗？
+## 🤔 Is RAMT for you?
 
-**适合：**
-- 每天 SSH 到服务器，经常需要上传配置、下载日志。
-- 服务器只能用密码或动态口令登录，不想反复输入。
-- 需要借一台 SSH 主机访问内网网页、数据库或接口。
-- 服务器只能经过一台或多台跳板机才能访问。
-- 偶尔要操作服务器的图形桌面，又不想为此对外开放远程桌面端口。
-- 想让脚本或 AI Agent 通过本机 API 调用 SSH、SFTP、终端和文件传输。
-- 想要一个打开就能用、界面干净的工具。
+**A good fit if you:**
+- SSH into servers every day and often upload configuration or download logs.
+- Log in to servers with passwords or one-time codes and don't want to type them again and again.
+- Need an SSH host to reach internal web pages, databases or APIs.
+- Can only reach servers through one or more jump hosts.
+- Occasionally need a server's graphical desktop without opening a remote desktop port to the outside.
+- Want scripts or AI agents to use SSH, SFTP, terminals and file transfers through a local API.
+- Want a clean tool that just works when you open it.
 
-**暂时不适合**（这些功能目前没有，如果是刚需，推荐 [Tabby](https://github.com/Eugeny/tabby)、[electerm](https://github.com/electerm/electerm)、[WindTerm](https://github.com/kingToolbox/WindTerm)）：
-- 本地与远程端口转发（`-L` / `-R`）、X11 转发、Agent 转发
-- Telnet、串口、VNC 等其他协议，或用作本地终端；远程桌面不传文件、不传声音
-- 多设备配置同步、`rz` / `sz`、多终端同步输入
-
----
-
-## ❓ 常见问题
-
-**换电脑后打不开保存的密码？**
-密码由系统安全存储绑定在原电脑和用户上，直接拷贝数据目录无法解密。请在旧电脑上「导出连接配置」，到新电脑「导入」。
-
-**以前用的是单个 exe 的绿色版，换成 zip 绿色版后数据还在吗？**
-0.1.1 及更早版本的 Windows 绿色版是单个 exe，数据在 exe 旁边的 `ramt-data` 文件夹里。把这个文件夹复制到新解压的文件夹中、和 `RAMT.exe` 放在一起即可，连接、密码和设置都会保留（同一台电脑、同一个系统用户）。
-
-**绿色版和安装版的数据能互通吗？**
-不能自动互通，二者数据目录不同。可以用导出 / 导入迁移。
-
-**再次「打开终端」为什么新开了一个 Tab？**
-默认每次打开都新建 Tab，方便同时开多个终端。想回到已打开的 Tab，在 **设置 → 连接 → 连接行为** 勾选「终端和资源复用已打开的标签」。远程桌面不受这个设置影响，每台主机始终只有一个远程桌面 Tab。
-
-**关掉软件时传输还没完成？**
-未完成的任务下次启动会显示为「已中断」，不会自动续传，需要手动重新发起。
-
-**隧道端口启动失败？**
-多半是端口被占用，换一个端口后点「重试」。另外服务器需允许 TCP 转发（OpenSSH 默认允许，`AllowTcpForwarding yes`）。
-
-**本地 API 提示端口已被占用？**
-通常是另一个 RAMT 正在运行（例如同时打开了安装版和绿色版）。在 **设置 → 本地 API** 换一个端口即可；不使用 API 也可以直接关闭。
-
-**提示「需要注册」，不能再新增连接？**
-未注册时只能保存 1 个连接配置（跳板机也计入）。在 **设置 → 注册** 粘贴注册码即可不限数量；注册码到期后同样会恢复这个限制，已有连接不受影响。
-
-**换了电脑或重装了系统，注册码不能用了？**
-注册码只能在签发时对应的那台电脑上使用，重装系统或换电脑后机器码会变化。把新的机器码（设置 → 注册）通过微信 `starsealun` 发给作者，重新获取注册码即可。
-
-**注册码提示「已停用」或「已作废」？**
-作者更换了签名密钥或作废了该授权编号，旧注册码不再有效。请添加微信 `starsealun` 联系作者获取新的注册码，输入后即可恢复。
-
-**远程桌面连不上？**
-先确认服务器上的 RDP 服务在运行（例如 GNOME 远程桌面需要在服务器上用 `grdctl` 启用并设置用户名、密码），并且从 SSH 主机能访问到设置的地址和端口；SSH 服务器需允许 TCP 转发（`AllowTcpForwarding yes`）。错误提示会说明是 SSH 连接、RDP 端口、证书还是用户名密码的问题。
-
-**远程桌面画面发虚？**
-「适应窗口」时如果服务器不能按窗口大小调整分辨率，画面是缩放显示的，文字会略软。按提示重新连接（按当前窗口大小申请分辨率），或在工具栏切换为「实际尺寸」即可一比一显示。
-
-**拖到桌面时提示"已准备好，请再次拖出"？**
-较大的文件需要先下载到本地临时目录，下载完成后再拖一次即可。超过 64MB 的文件建议用右键「下载到…」。
-
-**软件卡住或崩溃了，怎么反馈？**
-窗口无响应、进程崩溃等情况会记录在数据目录（见上方「一切数据只在本机」）的 `ramt.log` 中。反馈问题时可以附上这个文件：日志不含密码和私钥，但可能包含主机名、用户名和文件路径，发送前可以自行查看。
+**Not a fit yet** (these features are missing; if you need them, try [Tabby](https://github.com/Eugeny/tabby), [electerm](https://github.com/electerm/electerm) or [WindTerm](https://github.com/kingToolbox/WindTerm)):
+- Local and remote port forwarding (`-L` / `-R`), X11 forwarding, agent forwarding
+- Other protocols such as Telnet, serial, VNC, or use as a local terminal; the remote desktop transfers no files and no sound
+- Syncing settings across devices, `rz` / `sz`, broadcast input to several terminals
 
 ---
 
-## 📄 许可协议
+## ❓ FAQ
 
-RAMT 是闭源软件，只发布安装包。可以免费使用（最多保存 1 个连接配置），在 **设置 → 注册** 输入注册码后不限数量。安装和使用即表示同意 **[用户许可协议](LICENSE.txt)**（中英双语），内容以本仓库发布的 `LICENSE.txt` 为准。
+**Saved passwords don't work on a new computer?**
+Passwords are bound by the system's secure storage to the original computer and user, so copying the data folder cannot decrypt them. Export the connections on the old computer and import them on the new one.
+
+**I used the single-exe portable version before - is my data still there with the zip?**
+Up to 0.1.1 the Windows portable version was a single exe with its data in the `ramt-data` folder next to it. Copy that folder into the newly unpacked folder, next to `RAMT.exe`, and your connections, passwords and settings are back (same computer, same system user).
+
+**Do the portable and installer versions share data?**
+Not automatically - they use different data folders. Use export / import to move data between them.
+
+**Why did "Open Terminal" open another tab?**
+By default every open creates a new tab, so you can work in several terminals at once. To return to the open tab instead, tick "Reuse open Terminal and File tabs" in **Settings → Connection → Connection behavior**. Remote desktops are not affected: a host always has a single remote desktop tab.
+
+**A transfer was still running when I closed RAMT?**
+Unfinished transfers show as "Interrupted" at the next start. They do not resume automatically; start them again manually.
+
+**The remote desktop does not connect?**
+First check that the RDP service runs on the server (GNOME Remote Desktop, for example, must be enabled on the server with `grdctl` including a user name and password) and that the address and port can be reached from the SSH host; the SSH server must allow TCP forwarding (`AllowTcpForwarding yes`). The error message tells whether SSH, the RDP port, the certificate or the user name / password is the problem.
+
+**The remote desktop looks blurry?**
+With "Fit to window", if the server cannot change its resolution to the window size, the picture is scaled and text looks slightly soft. Reconnect when RAMT offers it (the resolution is then requested for the current window size), or switch to "Actual size" in the toolbar for a one-to-one picture.
+
+**A tunnel port fails to start?**
+Usually the port is already in use: choose another port and click "Retry". The server must also allow TCP forwarding (OpenSSH allows it by default, `AllowTcpForwarding yes`).
+
+**The Local API says the port is already in use?**
+Usually another RAMT is running (for example the installer and the portable version at the same time). Choose another port in **Settings → Local API**, or switch the API off if you don't use it.
+
+**"Registration required" - I cannot add more connections?**
+Without registration only 1 connection profile can be saved (jump hosts count too). Paste a registration code in **Settings → Registration** to remove the limit; when the code expires the limit applies again, existing connections are not affected.
+
+**New computer or reinstalled system - the registration code no longer works?**
+A registration code only works on the computer it was issued for, and the machine code changes when you reinstall the system or switch computers. Send the new machine code (Settings → Registration) to the author via WeChat `starsealun` to get a new registration code.
+
+**The registration code says "retired" or "revoked"?**
+The author changed the signing key or revoked that license, so the old code is no longer valid. Add the WeChat ID `starsealun` to contact the author for a new code; entering it restores registration.
+
+**Dragging to the desktop says "Files are ready - drag them out again"?**
+Larger files are first downloaded to a local temporary folder; drag them out once more when that is done. For files over 64 MB, right-click "Download to…" is recommended.
+
+**RAMT froze or crashed - how do I report it?**
+Unresponsive windows, crashed processes and similar events are written to `ramt.log` in the data folder (see "Everything stays on this computer" above). Attach this file when you report the problem: the log contains no passwords or private keys, but it can contain host names, user names and file paths, so you may want to look at it before sending it.
 
 ---
 
-## 💬 反馈
+## 📄 License agreement
 
-- 联系作者（申请注册码、更换注册码及其他事项）：腾讯微信 **`starsealun`**
-- 遇到 Bug 或有功能建议：[提交 Issue](https://github.com/wqpthink/ramt-installer/issues)
-- 如果 RAMT 对你有帮助，欢迎点一个 ⭐ Star，这是对作者最大的鼓励。
+RAMT is closed-source software; only installation packages are published. It is free to use (up to 1 saved connection profile); after entering a registration code in **Settings → Registration** the number is unlimited. Installing and using RAMT means you accept the **[license agreement](LICENSE.txt)** (Chinese and English); the `LICENSE.txt` published in this repository is authoritative.
+
+---
+
+## 💬 Feedback
+
+- Contact the author (apply for or replace a registration code, anything else): WeChat **`starsealun`**
+- Bugs and feature requests: [open an issue](https://github.com/wqpthink/ramt-installer/issues)
+- If RAMT helps you, a ⭐ Star is the best encouragement for the author.
 
 <div align="center"><sub>Made with ❤️ by WQPTHINK</sub></div>
