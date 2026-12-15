@@ -8,7 +8,7 @@
 
 Cross-platform SSH client & SFTP file manager · Windows / macOS / Linux
 
-Terminal · SFTP · Remote Desktop (RDP) · Jump Hosts · SOCKS5 / HTTP Tunnels · Server Monitor · Local API for Scripts & AI Agents
+Terminal · SFTP · Remote Desktop (RDP) · Local Terminal · Jump Hosts · SOCKS5 / HTTP Tunnels · Server Monitor · Local API for Scripts & AI Agents
 
 🔒 **Your data stays on your computer** · nothing uploaded, nothing collected · passwords and private keys encrypted by the operating system's credential protection
 
@@ -32,6 +32,7 @@ RAMT puts an interactive SSH terminal and an SFTP file manager in the same tab, 
 - 🪟 **Terminal and files in one view**: Terminal on the left, files on the right, in the same tab, with a draggable split. No more two programs and two sets of connections like **PuTTY + WinSCP** or **Xshell + Xftp**.
 - 🪜 **Jump hosts, set up once**: give a target host its jump host chain (up to 5 hops) and just click the target to connect; terminal, files, transfers, proxy tunnels and remote desktop all go through the jump hosts automatically.
 - 🖥️ **Remote desktop over SSH too**: choose "Open Remote Desktop" on a configured SSH host (jump hosts included) and the server's graphical desktop (GNOME Remote Desktop or xrdp on Linux, or Windows Remote Desktop) opens embedded in a tab, next to the File view if you like. RDP travels through the SSH tunnel, so the server does not expose port 3389 and you need no separate remote desktop client.
+- 💻 **Local commands without switching windows**: click "Open local terminal" in the connections panel (or press `Ctrl+Shift+L`) and this computer's PowerShell, cmd, bash or zsh opens in a tab; in PowerShell on Windows, bash forms such as `ls -la`, `grep`, `rm -rf` and `touch` work as well.
 - 🌐 **One port, two proxies**: when you reach an internal network through SSH, the same local port serves both **SOCKS5** and **HTTP** proxy - browsers, `curl`, `HTTPS_PROXY` and old tools that only speak HTTP proxy all work directly.
 - 🤖 **Usable by scripts and AI agents**: a built-in HTTP API (REST + WebSocket, listening on this computer only by default, optionally on the LAN) lets other programs use the hosts, jump hosts and credentials configured in RAMT to run commands, drive terminals, read and write files, and upload or download. Fingerprint confirmation and passwords are handled through the API, so nobody has to watch the window.
 - 📊 **Server status at a glance**: the bottom right corner shows live CPU / GPU, memory and disk usage of the current server (Linux servers) and follows tab switches.
@@ -68,9 +69,9 @@ Get the latest version from the **[Releases page](https://github.com/wqpthink/ra
 
 ## 🚀 Get started in three steps
 
-1. **New connection**: click the connections button at the top (or press `Ctrl+T`), click "New connection" in the panel toolbar, enter host and user name and choose password or private key authentication.
+1. **New connection**: click the menu button at the top left and choose "Sessions" (or press `Ctrl+T`), click "New connection" in the panel toolbar, enter host and user name and choose password or private key authentication.
 2. **Open**: double-click a connection to open its terminal; right-click for "Open Terminal", "Open File" or "Open Remote Desktop".
-3. **Split view**: in a tab, `Ctrl+Shift+F` shows the File view and `Ctrl+Shift+T` the Terminal view - with both open you get the side-by-side split.
+3. **Split view**: right-click a terminal tab and choose "Open File view" (on a file tab: "Open Terminal view"), or press `Ctrl+Shift+F` for the File view and `Ctrl+Shift+T` for the Terminal view - with both open you get the side-by-side split; "Close File view" / "Close Terminal view" in the same menu hides it again.
 
 The first time you connect to a server, RAMT shows its host fingerprint; once you confirm it, it is remembered.
 
@@ -83,7 +84,7 @@ The first time you connect to a server, RAMT shows its host fingerprint; once yo
 - Password / private key authentication; private keys in **OpenSSH, PEM and PPK (PuTTY)** format, including keys with a passphrase; keyboard-interactive authentication is supported too.
 - Passwords can be left unsaved and asked for when connecting.
 - **Jump hosts (ProxyJump)**: choose "Through jump hosts" as the connection mode and pick jump hosts from your existing connections in order (up to 5, reorderable; jump hosts can be created or edited right there). Every hop uses its own credentials and host fingerprint; several targets can share a jump host; when a connection fails, RAMT tells you which host failed. Jump hosts still in use cannot be deleted.
-- "Open Terminal" and "Open File" open a new tab each time by default; to switch to an open tab instead, tick "Reuse open Terminal and File tabs" in **Settings → Connection → Connection behavior**.
+- "Open Terminal" and "Open File" open a new tab each time by default; to switch to an open tab instead, turn on "Reuse open Terminal and File tabs" in **Settings → Connection → Tabs** (it applies to local terminals too).
 - Import / export connections to move to another computer in one step (including the group structure).
 
 ### Terminal
@@ -94,6 +95,14 @@ The first time you connect to a server, RAMT shows its host fingerprint; once yo
 - Heavy output (such as `tail -f` or build logs) does not freeze the window: built-in back-pressure keeps continuous output arriving line by line in real time; dragging the split or resizing the window does not make full-screen programs such as vim or top redraw again and again.
 - System text rendering by default, the same glyphs as your IDE; GPU acceleration can be switched on in Settings.
 - Font, font size, cursor style, scrollback lines and light / dark / system theme are configurable.
+
+### Local terminal
+Open a shell of this computer in a tab, just like an SSH terminal: click the menu button at the top left → "Sessions", then **Open local terminal** next to "New connection" in the panel toolbar, or press `Ctrl+Shift+L`.
+
+- **Shells**: on Windows PowerShell 7 (detected automatically when installed, and then the default), Windows PowerShell and cmd - pick one from the arrow next to the button; bash on Linux, zsh on macOS. Which shell opens by default on Windows and the folder it starts in are set in **Settings → Terminal → Local terminal**. Windows needs Windows 10 21H2 or later.
+- **bash forms in PowerShell**: `ls -la`, `ll`, `grep -rn`, `cat`, `head` / `tail -f`, `rm -rf`, `cp -r`, `mkdir -p`, `touch`, `which`, `wc -l`, `find -name`, `ps aux`, `kill -9`, `df -h`, `export` and more just work; files are read as UTF-8 by default, so Chinese and other non-ASCII text shows correctly; PowerShell's own forms (such as `ls -Recurse`) keep working. This applies only to the PowerShells opened by RAMT and changes neither the system's execution policy nor your PowerShell profiles; switch it off in Settings if you don't want it. cmd stays as it is.
+- **Tabs**: every local terminal gets its own tab, marked with a laptop icon; several of the same shell are numbered. After the shell exits, press Enter to start it again; after restarting RAMT, local terminal tabs come back with a freshly started shell.
+- **Not a connection**: local terminals do not count towards the connection limit of the unregistered version, do not appear in the connection list, and the Local API cannot open or read them. WSL, Git Bash, custom shells and a split view with local files are not supported.
 
 ### File view (SFTP file manager)
 - Browse, create, rename, delete, copy / cut / paste, show hidden files, copy path.
@@ -133,7 +142,7 @@ Browsers, database clients, Proxifier, Clash and similar tools can point to this
 Switch on "Server resource monitor" in **Settings → Extensions** to see the **CPU / GPU, memory and disk** usage of the current tab's server live in the bottom right corner of the window (refreshed every 2 seconds, highlighted when usage is high). The panel is semi-transparent and does not get in the way, follows tab switches, and stops collecting as soon as you switch it off. Works with Linux servers (GPU requires `nvidia-smi` from the NVIDIA driver); it only reads system information and leaves no files on the server.
 
 ### Local API (scripts / automation / AI agents)
-**Settings → Local API** shows the address and lets you copy the access token (enabled by default, listening on this computer only at `127.0.0.1:18765`). Other programs use the hosts, jump hosts and credentials configured in RAMT directly over HTTP. Programs on this computer don't even need to copy the token: while RAMT runs, it writes the address and token to `~/.ramt/api.json`, readable only by the current OS user:
+**Settings → Local API** shows the address and lets you copy the access token (enabled by default, listening on this computer only at `127.0.0.1:18765`). Other programs use the hosts, jump hosts and credentials configured in RAMT directly over HTTP. The API is only for the SSH hosts saved in RAMT; it does not provide local terminals. Programs on this computer don't even need to copy the token: while RAMT runs, it writes the address and token to `~/.ramt/api.json`, readable only by the current OS user:
 
 ```bash
 TOKEN=$(jq -r .token ~/.ramt/api.json)   # or: Settings → Local API → Copy token
@@ -157,6 +166,7 @@ Ready-to-run examples are in [docs/example/ramt-agent-examples](docs/example/ram
 - When a code expires or is removed, RAMT is unregistered again: existing connection profiles are all kept and keep working, you just cannot add new ones.
 
 ### Other
+- **Run in the background**: the window's close button asks "Quit", "Run in background" or "Cancel". In the background the window is hidden and open connections, transfers, proxy tunnels and the Local API keep working; an RAMT icon appears in the system tray (the menu bar on macOS). Double-click it to open the window again (macOS: click it; Linux: choose "Open RAMT" in its menu); its menu also has "Quit". Starting RAMT again opens the window as well. `Cmd+Q` on macOS quits right away.
 - Chinese / English interface.
 - Themes: Dark, Light, **Soft Aurora** (a light scheme with a warm misty white background and mint green accents; the terminal switches to the matching deep graphite Lumi Flow colors), or follow the system.
 - Checks GitHub for new versions at startup: a new version opens a window with what changed, where you can update right away, choose "Later" or "Skip this version" (newer versions are offered again); the Windows installer version and the Linux AppImage update with one click ("Restart and install"), the other versions open the download page.
@@ -174,13 +184,14 @@ On macOS use `⌘` instead of `Ctrl`.
 | Switch tabs | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
 | Show / hide the File view | `Ctrl+Shift+F` |
 | Show / hide the Terminal view | `Ctrl+Shift+T` |
+| Open a local terminal | `Ctrl+Shift+L` |
 | Remote desktop full screen on / off | `Ctrl+Alt+Enter` (or the toolbar button) |
 | Open Settings | `Ctrl+,` |
 | Terminal copy / paste | `Ctrl+Shift+C` / `Ctrl+Shift+V` (`Ctrl+C` also copies when text is selected) |
 | Terminal font larger / smaller / reset | `Ctrl +` / `Ctrl -` / `Ctrl 0` |
 | Files: rename / delete / refresh / parent folder | `F2` / `Delete` / `F5` / `Backspace` |
 
-> On Windows / Linux, while the cursor is in the terminal, `Ctrl+T` and `Ctrl+W` go to the remote shell (for example Bash's delete-word), so they never close a tab by accident. After you click into a remote desktop, every key (including the shortcuts above and `Alt+F4`) goes to the remote desktop.
+> On Windows / Linux, while the cursor is in the terminal, `Ctrl+T` and `Ctrl+W` go to the shell (for example Bash's delete-word), so they never close a tab by accident. After you click into a remote desktop, every key (including the shortcuts above and `Alt+F4`) goes to the remote desktop.
 
 ---
 
@@ -217,7 +228,8 @@ On macOS use `⌘` instead of `Ctrl`.
 |---|---|
 | Host fingerprints | Must be confirmed on first connect; a change shows a red warning and is refused by default; fingerprints in imported files are always ignored |
 | Remote desktop | RDP only goes through the SSH tunnel; the temporary local port listens on `127.0.0.1` only and accepts nothing but its own session; the TLS certificate is confirmed on first use and changes are warned about; the RDP password is stored encrypted, never logged and not included in connection exports |
-| Local API | Listens on `127.0.0.1` only by default; every request needs the access token (stored encrypted, can be regenerated at any time, the old token stops working immediately; while the API runs it is also written to `~/.ramt/api.json`, readable only by the current OS user, for local scripts - can be switched off in Settings); no endpoint hands out the token; requests from web pages are refused. When opened to the LAN (`0.0.0.0`) traffic is unencrypted, so only use that on trusted networks; switch the API off in Settings when you don't need it |
+| Local API | Listens on `127.0.0.1` only by default; every request needs the access token (stored encrypted, can be regenerated at any time, the old token stops working immediately and open WebSocket connections are closed; while the API runs it is also written to `~/.ramt/api.json`, readable only by the current OS user, for local scripts - can be switched off in Settings); no endpoint hands out the token; requests from web pages are refused. When opened to the LAN (`0.0.0.0`) traffic is unencrypted, so only use that on trusted networks; switch the API off in Settings when you don't need it |
+| Local terminal | Used in the RAMT window only; the Local API cannot open, list or read local terminals. The shell runs as the current OS user and RAMT does not store what is shown in it. The bash forms apply only to the PowerShells opened by RAMT and change neither the execution policy nor PowerShell profiles |
 | Registration code | Stored in the local database and verified offline (signature and expiry) every time it is used; not included in connection exports, and importing a backup never overwrites it |
 
 ---
@@ -231,11 +243,13 @@ On macOS use `⌘` instead of `Ctrl`.
 - Can only reach servers through one or more jump hosts.
 - Occasionally need a server's graphical desktop without opening a remote desktop port to the outside.
 - Want scripts or AI agents to use SSH, SFTP, terminals and file transfers through a local API.
+- Run commands on this computer while working on servers and don't want to switch windows.
 - Want a clean tool that just works when you open it.
 
 **Not a fit yet** (these features are missing; if you need them, try [Tabby](https://github.com/Eugeny/tabby), [electerm](https://github.com/electerm/electerm) or [WindTerm](https://github.com/kingToolbox/WindTerm)):
 - Local and remote port forwarding (`-L` / `-R`), X11 forwarding, agent forwarding
-- Other protocols such as Telnet, serial, VNC, or use as a local terminal; the remote desktop transfers no files and no sound
+- Other protocols such as Telnet, serial, VNC; the remote desktop transfers no files and no sound
+- WSL, Git Bash, custom shells and split views in local terminals
 - Syncing settings across devices, `rz` / `sz`, broadcast input to several terminals
 
 ---
@@ -252,7 +266,10 @@ Up to 0.1.1 the Windows portable version was a single exe with its data in the `
 Not automatically - they use different data folders. Use export / import to move data between them.
 
 **Why did "Open Terminal" open another tab?**
-By default every open creates a new tab, so you can work in several terminals at once. To return to the open tab instead, tick "Reuse open Terminal and File tabs" in **Settings → Connection → Connection behavior**. Remote desktops are not affected: a host always has a single remote desktop tab.
+By default every open creates a new tab, so you can work in several terminals at once. To return to the open tab instead, turn on "Reuse open Terminal and File tabs" in **Settings → Connection → Tabs**; local terminals then return to the open tab of the same shell. Remote desktops are not affected: a host always has a single remote desktop tab.
+
+**`ls -la` fails in a local terminal?**
+The bash forms are provided only in the PowerShells opened by RAMT (not in cmd), and only in terminals opened after the setting was switched on. Check that **Settings → Terminal → Local terminal → bash-style commands in PowerShell** is on, then open a new local terminal. If you defined a command of the same name in your PowerShell profile, RAMT keeps your definition.
 
 **A transfer was still running when I closed RAMT?**
 Unfinished transfers show as "Interrupted" at the next start. They do not resume automatically; start them again manually.
