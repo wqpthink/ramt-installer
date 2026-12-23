@@ -6,15 +6,15 @@
 
 **One connection. One window. Terminal and files side by side.**
 
-Cross-platform SSH client & SFTP file manager · Windows / macOS / Linux
+Cross-platform SSH client & SFTP file manager · Windows / macOS / Linux · Android app
 
-Terminal · SFTP · Remote Desktop (RDP) · Local Terminal · Jump Hosts · SOCKS5 / HTTP Tunnels · Server Monitor · Local API for Scripts & AI Agents
+Terminal · SFTP · Remote Desktop (RDP) · Local Terminal · Jump Hosts · SOCKS5 / HTTP Tunnels · Local Client Proxy · Server Monitor · Local API for Scripts & AI Agents
 
 🔒 **Your data stays on your computer** · nothing uploaded, nothing collected · passwords and private keys encrypted by the operating system's credential protection
 
 [![Release](https://img.shields.io/github/v/release/wqpthink/ramt-installer)](https://github.com/wqpthink/ramt-installer/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/wqpthink/ramt-installer/total)](https://github.com/wqpthink/ramt-installer/releases)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-blue)
 ![Arch](https://img.shields.io/badge/arch-x64%20%7C%20arm64-blue)
 [![Data](https://img.shields.io/badge/data-stays%20on%20your%20computer-brightgreen)](#-data-and-key-security)
 
@@ -22,7 +22,7 @@ Terminal · SFTP · Remote Desktop (RDP) · Local Terminal · Jump Hosts · SOCK
 
 </div>
 
-RAMT puts an interactive SSH terminal and an SFTP file manager in the same tab, sharing one connection; when you need a graphical interface, the same SSH connection also opens the server's remote desktop (RDP), embedded in a tab, without exposing port 3389. Built for developers, DevOps engineers and system administrators: SSH jump hosts (ProxyJump), SOCKS5 and HTTP proxy on a single port, drag-and-drop transfers, server resource monitoring, and a local REST / WebSocket API that lets scripts and AI agents use the hosts you have already configured.
+RAMT puts an interactive SSH terminal and an SFTP file manager in the same tab, sharing one connection; when you need a graphical interface, the same SSH connection also opens the server's remote desktop (RDP), embedded in a tab, without exposing port 3389. Built for developers, DevOps engineers and system administrators: SSH jump hosts (ProxyJump), SOCKS5 and HTTP proxy on a single port, a local client proxy that routes this computer's connections by program and destination, drag-and-drop transfers, server resource monitoring, and a local REST / WebSocket API that lets scripts and AI agents use the hosts you have already configured.
 
 ---
 
@@ -34,7 +34,9 @@ RAMT puts an interactive SSH terminal and an SFTP file manager in the same tab, 
 - 🖥️ **Remote desktop over SSH too**: choose "Open Remote Desktop" on a configured SSH host (jump hosts included) and the server's graphical desktop (GNOME Remote Desktop or xrdp on Linux, or Windows Remote Desktop) opens embedded in a tab, next to the File view if you like. RDP travels through the SSH tunnel, so the server does not expose port 3389 and you need no separate remote desktop client.
 - 💻 **Local commands without switching windows**: click "Open local terminal" in the connections panel (or press `Ctrl+Shift+L`) and this computer's PowerShell, cmd, bash or zsh opens in a tab; in PowerShell on Windows, bash forms such as `ls -la`, `grep`, `rm -rf` and `touch` work as well.
 - 🌐 **One port, two proxies**: when you reach an internal network through SSH, the same local port serves both **SOCKS5** and **HTTP** proxy - browsers, `curl`, `HTTPS_PROXY` and old tools that only speak HTTP proxy all work directly.
+- 🧭 **Rules decide which programs and sites use a proxy**: the local client proxy sends this computer's connections to a SOCKS5 / HTTP / HTTPS proxy server, directly or nowhere, by program, domain / IP and port - programs without proxy settings included, no other proxy tool needed; the proxy server can be one of RAMT's own proxy tunnels. (Registered version)
 - 🤖 **Usable by scripts and AI agents**: a built-in HTTP API (REST + WebSocket, listening on this computer only by default, optionally on the LAN) lets other programs use the hosts, jump hosts and credentials configured in RAMT to run commands, drive terminals, read and write files, and upload or download. Fingerprint confirmation and passwords are handled through the API, so nobody has to watch the window.
+- 📱 **On your phone too**: the Android app brings the SSH terminal, SSH tunnels and remote desktop; the remote desktop reaches internal networks through an SSH tunnel and works like a touchpad - one finger is the mouse, two fingers sliding turn the wheel, spreading or pinching zooms the picture.
 - 📊 **Server status at a glance**: the bottom right corner shows live CPU / GPU, memory and disk usage of the current server (Linux servers) and follows tab switches.
 - 🔗 **Configure a host once**: the terminal, file browser, uploads, downloads and remote desktop share one SSH connection, so you enter the password once. When the server runs out of sessions, RAMT opens another connection without asking for the password again.
 - 🖱️ **Drag in to upload, drag out to download**: drag files from File Explorer / Finder to upload; select remote files and drag them to the desktop to download (native drag and drop, not a "Save as" dialog).
@@ -55,8 +57,9 @@ Get the latest version from the **[Releases page](https://github.com/wqpthink/ra
 | **macOS** (Intel) | `RAMT-x.y.z-mac-x64.dmg` | `RAMT-x.y.z-mac-x64.zip` |
 | **Linux** (x64, Debian / Ubuntu etc.) | `RAMT-x.y.z-linux-amd64.deb` | `RAMT-x.y.z-linux-x86_64.AppImage` (data is kept in `ramt-data/` next to it) |
 | **Linux** (ARM64) | `RAMT-x.y.z-linux-arm64.deb` | `RAMT-x.y.z-linux-arm64.AppImage` |
+| **Android 10 or later** (ARM64 phones) | `RAMT-android-a.b.c-arm64.apk` (`a.b.c` is the version of the Android app, which differs from the desktop version) | — |
 
-**Updates**: the Windows installer version and the Linux AppImage update with one click inside the app; macOS, deb and the Windows portable version open the download page - install the new version over the old one, your data is kept (for the Windows portable version, unpack the new zip over the old folder; `ramt-data/` stays).
+**Updates**: the Windows installer version and the Linux AppImage update with one click inside the app; macOS, deb and the Windows portable version open the download page - install the new version over the old one, your data is kept (for the Windows portable version, unpack the new zip over the old folder; `ramt-data/` stays). On Android, install the new APK over the old app; connections and settings on the phone are kept.
 
 > **First start** (the packages are not code-signed yet)
 > - **Windows**: if "Windows protected your PC" appears, click **More info → Run anyway**. Antivirus software on company computers may block it; ask your IT department to allow it.
@@ -64,6 +67,7 @@ Get the latest version from the **[Releases page](https://github.com/wqpthink/ra
 > - **macOS**: drag RAMT into "Applications" and open it; if macOS says the developer cannot be verified, open **System Settings → Privacy & Security** and click **Open Anyway**. If it says the app "is damaged and can't be opened", run `xattr -dr com.apple.quarantine /Applications/RAMT.app` in Terminal and open it again.
 > - **Linux deb**: `sudo apt install ./RAMT-x.y.z-linux-amd64.deb` (use the ARM64 file on ARM64).
 > - **Linux AppImage**: run `chmod +x RAMT-*.AppImage` first, then double-click it or start it from a terminal.
+> - **Android**: download the APK on the phone and open it to install; if the phone blocks apps from unknown sources, allow your browser (or file manager) to install apps when asked.
 
 ---
 
@@ -126,7 +130,7 @@ Choose **Open Remote Desktop** in a connection's context menu or action list. Th
 - **Server requirements**: an RDP service must already run on the remote side (GNOME Remote Desktop, xrdp or Windows Remote Desktop); RAMT never installs or changes anything on the server.
 
 ### SSH tunnels (dynamic port forwarding, like `ssh -D`)
-Add them in **Settings → Proxy Tunnels**: choose the connection to go through, the listen address and the port. The tunnel is active whenever that connection has an open session:
+Add them in **Manage → Proxy tunnels**: choose the connection to go through, the listen address and the port. The tunnel is active whenever that connection has an open session:
 
 ```bash
 # SOCKS5 (host names resolved on the remote side)
@@ -136,16 +140,31 @@ export HTTPS_PROXY=http://127.0.0.1:1080        # Linux / macOS
 $env:HTTPS_PROXY = 'http://127.0.0.1:1080'      # Windows PowerShell
 ```
 
-Browsers, database clients, Proxifier, Clash and similar tools can point to this port as well.
+Browsers, database clients, Proxifier, Clash and similar tools can point to this port as well, and it can serve as a proxy server of the local client proxy below.
+
+### Client proxy (registered version)
+Open **Manage → Client proxy**. Set up Channels first, then Rules. Channel edits and list actions are saved automatically. Click **Save** in the rule editor. The switch at the top right turns the proxy on or off.
+
+- **Channels** — Click + below the list to add a SOCKS5, HTTP or HTTPS server. Edit it in place. You can use a RAMT tunnel such as 127.0.0.1:1080. To remove a channel, reassign any rules using it and click the trash icon on its row.
+- **Rules** — Click + to add, double-click to edit, drag to reorder, or click the trash icon to delete. The first enabled match wins. Double-click the fixed Default row to change the action for unmatched connections.
+- **Editing a rule**: name and whether it is enabled; the next three fields mean "any" when empty and take several values separated by semicolons:
+  - Applications: a program name (e.g. `chrome.exe`, `curl`, `*` as wildcard) or a full path; "Browse…" picks a program;
+  - Target hosts: domains (`example.com` includes its subdomains, `*` and `?` as wildcards), IP addresses, networks (`10.0.0.0/8`) or IP ranges (`10.0.0.1-10.0.0.9`);
+  - Target ports: e.g. `22`, `8000-9000`;
+  - Action: direct, block, or one of the proxy channels. Clicking **Save** checks the entries and points out a wrong value under its field.
+- **Proxied domains are resolved by the proxy server**, never looked up on this computer. When rules cover only some destinations, only connections to them pass through the local client proxy; the rest of the network is left alone.
+- **The system asks for administrator rights once, the first time you turn it on** (User Account Control on Windows, the password dialog on macOS, polkit on Linux) to install the local client proxy's system service; turning it on and off and changing rules never ask again, until an RAMT update changes the local client proxy.
+- **Quitting RAMT stops it** and the network settings return to normal; if it was on, it turns on again the next time RAMT starts. Changes apply automatically to new connections.
+- RAMT's own connections always go direct. Only TCP is proxied: UDP from proxied programs (such as QUIC) is dropped and browsers fall back to TCP. Linux needs systemd.
 
 ### Server resource monitor
 Switch on "Server resource monitor" in **Settings → Extensions** to see the **CPU / GPU, memory and disk** usage of the current tab's server live in the bottom right corner of the window (refreshed every 2 seconds, highlighted when usage is high). The panel is semi-transparent and does not get in the way, follows tab switches, and stops collecting as soon as you switch it off. Works with Linux servers (GPU requires `nvidia-smi` from the NVIDIA driver); it only reads system information and leaves no files on the server.
 
 ### Local API (scripts / automation / AI agents)
-**Settings → Local API** shows the address and lets you copy the access token (enabled by default, listening on this computer only at `127.0.0.1:18765`). Other programs use the hosts, jump hosts and credentials configured in RAMT directly over HTTP. The API is only for the SSH hosts saved in RAMT; it does not provide local terminals. Programs on this computer don't even need to copy the token: while RAMT runs, it writes the address and token to `~/.ramt/api.json`, readable only by the current OS user:
+**Manage → Local API** shows the address and lets you copy the access token (enabled by default, listening on this computer only at `127.0.0.1:18765`). Other programs use the hosts, jump hosts and credentials configured in RAMT directly over HTTP. The API is only for the SSH hosts saved in RAMT; it does not provide local terminals. Programs on this computer don't even need to copy the token: while RAMT runs, it writes the address and token to `~/.ramt/api.json`, readable only by the current OS user:
 
 ```bash
-TOKEN=$(jq -r .token ~/.ramt/api.json)   # or: Settings → Local API → Copy token
+TOKEN=$(jq -r .token ~/.ramt/api.json)   # or: Manage → Local API → Copy token
 curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18765/api/v1/hosts
 ```
 
@@ -153,20 +172,33 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18765/api/v1/hosts
 - Completely separate from the window: the API uses its own connections and jobs, never takes over or interrupts the sessions in the window, and never shows prompts there - the host fingerprint confirmation on first connect and unsaved passwords are provided in the API requests themselves.
 - In Settings you can switch the API off, change the port or open it to the LAN (`0.0.0.0`); changes apply immediately.
 
-The full API reference is installed with the app: in **Settings → Local API → API reference**, click **Open** to read curl examples, parameters and real responses for every endpoint in your browser, or **Markdown file** to get the same content as Markdown, ready to hand to an AI agent. The machine-readable OpenAPI 3.1 document is served at `http://127.0.0.1:18765/api/v1/openapi.json` and can be imported into tools such as Postman or Apifox.
+The full API reference is installed with the app: in **Manage → Local API → API reference**, click **Open** to read curl examples, parameters and real responses for every endpoint in your browser, or **Markdown file** to get the same content as Markdown, ready to hand to an AI agent. The machine-readable OpenAPI 3.1 document is served at `http://127.0.0.1:18765/api/v1/openapi.json` and can be imported into tools such as Postman or Apifox.
 
 Ready-to-run examples are in [docs/example/ramt-agent-examples](docs/example/ramt-agent-examples/): `curl-example.sh` finds a connection by its name in RAMT, opens a session, runs a command, prints the result and closes the session; `ramt-deploy.md` is a deployment checklist template for an AI agent to follow - fill in the server, paths and stop/start commands.
 
-**Let an AI agent deploy your backend and frontend**: RAMT comes with the agent skill ramt-deploy (standard Agent Skills layout). In **Settings → Local API → Agent skill**, click **Open folder**, copy the whole folder into your agent's skill directory - no configuration needed - then describe the task in one sentence, e.g. "build the backend service and release it to the lib directory of /opt/myapp on test-01, back it up and restart the service" or "build the frontend and publish it to the nginx on test-01". The agent looks at the directories, scripts and nginx configuration on the server, shows you a deployment checklist to confirm, then deploys: a backend is uploaded, backed up, restarted with the project's own stop and start scripts and checked; a frontend build is uploaded, the old site backed up, environment files on the server kept, the site directory switched in one step and the page checked. If the new version fails, the previous one is restored.
+**Let an AI agent deploy your backend and frontend**: RAMT comes with the agent skill ramt-deploy (standard Agent Skills layout). In **Manage → Local API → Agent skill**, click **Open folder**, copy the whole folder into your agent's skill directory - no configuration needed - then describe the task in one sentence, e.g. "build the backend service and release it to the lib directory of /opt/myapp on test-01, back it up and restart the service" or "build the frontend and publish it to the nginx on test-01". The agent looks at the directories, scripts and nginx configuration on the server, shows you a deployment checklist to confirm, then deploys: a backend is uploaded, backed up, restarted with the project's own stop and start scripts and checked; a frontend build is uploaded, the old site backed up, environment files on the server kept, the site directory switched in one step and the page checked. If the new version fails, the previous one is restored.
+
+### Android app
+The SSH terminal, SSH tunnels and remote desktop on an Android phone (see [Download](#-download)). The home screen has four entries - "SSH 终端" (SSH terminal), "隧道" (tunnels), "远程桌面" (remote desktop) and "设置" (settings) - each with its own page to add and edit connections. The app's interface is in Chinese.
+
+- **SSH terminal**: sign in with a password or a private key (with or without a passphrase). The soft keyboard opens and closes only with the keyboard button in the menu, so tapping the terminal does not bring it up; a hardware keyboard works at any time.
+- **SSH tunnels**: a SOCKS5 port on the phone that listens on `127.0.0.1` only (like `ssh -D`), for other apps on the phone and for the remote desktop.
+- **Remote desktop**: pick a tunnel and enter the Windows address the jump host can reach to open a Windows remote desktop in an internal network through SSH; a tunnel that is not running is started for the connection and ends with it. When the phone can reach Windows directly (for example on the company VPN), choose a direct connection.
+- **Touch**: the mouse acts where the finger touches. Tap for a left click, tap twice for a double click; drag with one finger to drag with the left button held (scroll bar thumbs, windows, selecting text); hold for half a second until the phone vibrates and lift for a right click; slide two fingers together to turn the mouse wheel - a quick flick keeps scrolling for a while; spread or pinch two fingers to zoom the picture. The question mark in the menu lists every gesture.
+- **Menu**: the SSH terminal and the remote desktop share one floating menu on an edge of the screen (bottom in portrait, right in landscape). It folds into a short bar after a few seconds; tap the bar to open it, hold and drag it to move the menu to any edge. It has keyboard, Esc, Tab, Backspace, Enter, landscape / portrait and disconnect; the remote desktop adds Paste (sends Ctrl+V, pasting what was copied on the remote desktop), Fit to screen and the gesture guide.
+- **Less data**: the remote desktop connects as a slow link (16-bit colour, no desktop wallpaper or menu animations) to send less data over mobile networks.
+- **Data and security**: connection profiles and fingerprints are kept in the app's private folder and passwords are encrypted with the Android Keystore; private keys are not stored - paste the key when you connect. On the first connection you check the SSH host fingerprint and the remote desktop certificate fingerprint. Profiles on the phone are not synced with your computer.
+- **Requirements**: an ARM64 phone with Android 10 or later and the Android System WebView; Google Play services are not needed. HarmonyOS NEXT is not supported yet. The Android app has no File view (SFTP), local terminal, local client proxy or Local API, and does not control the phone's VPN.
 
 ### Registration
-- Without registration you can save **1 connection profile** (jump hosts count too); everything after opening a connection - terminal, File view, remote desktop, uploads and downloads, proxy tunnels, server resource monitor, Local API - works fully.
+- Without registration you can save **1 connection profile** (jump hosts count too); everything after opening a connection - terminal, File view, remote desktop, uploads and downloads, proxy tunnels, server resource monitor, Local API - works fully. The **local client proxy** is part of the registered version: without registration you can fill in its settings but not turn it on.
 - **Apply for a registration code**: add the WeChat ID **`starsealun`** and include the machine code of your computer (see next item).
 - A registration code is bound to one computer: copy the **machine code** in **Settings → Registration**, send it to the author via WeChat `starsealun`, and paste the registration code issued for that computer; the number of connection profiles is then unlimited. Codes are verified offline, without network access; the settings page shows the licensee and the expiry date (highlighted within 30 days of expiry).
-- When a code expires or is removed, RAMT is unregistered again: existing connection profiles are all kept and keep working, you just cannot add new ones.
+- When a code expires or is removed, RAMT is unregistered again: existing connection profiles are all kept and keep working, you just cannot add new ones; a running local client proxy stops.
 
 ### Other
 - **Run in the background**: the window's close button asks "Quit", "Run in background" or "Cancel". In the background the window is hidden and open connections, transfers, proxy tunnels and the Local API keep working; an RAMT icon appears in the system tray (the menu bar on macOS). Double-click it to open the window again (macOS: click it; Linux: choose "Open RAMT" in its menu); its menu also has "Quit". Starting RAMT again opens the window as well. `Cmd+Q` on macOS quits right away.
+- **Start at login**: switch on "Start at login" in Settings → Startup and RAMT opens when you log in to the computer; with "Start in the background" as well, it shows no window then and runs in the background right away (as above). The setting lives in the system: on Windows it can also be switched off in Task Manager's "Startup apps", on macOS it is listed in System Settings → General → Login Items. Uninstalling the Windows installer version removes it.
 - Chinese / English interface.
 - Themes: Dark, Light, **Soft Aurora** (a light scheme with a warm misty white background and mint green accents; the terminal switches to the matching deep graphite Lumi Flow colors), or follow the system.
 - Checks GitHub for new versions at startup: a new version opens a window with what changed, where you can update right away, choose "Later" or "Skip this version" (newer versions are offered again); the Windows installer version and the Linux AppImage update with one click ("Restart and install"), the other versions open the download page.
@@ -205,12 +237,14 @@ On macOS use `⌘` instead of `Ctrl`.
 - No account, no cloud sync, no analytics, no telemetry, no crash reporting.
 - RAMT only goes online in these cases, and none of them sends your configuration or credentials:
   - **Connections you open**: terminal (SSH), File view (SFTP) and remote desktop data travels only between this computer and the servers you configured (and the jump hosts you configured).
+  - **Local client proxy**: when on, it forwards connections of programs on this computer to the proxy servers you configured, as your rules say; RAMT does not record what they carry.
   - **Update checks**: only public version information is read from GitHub and installers are downloaded from there; turn off "Check for updates automatically at startup" in **Settings → About**.
 - Registration codes are verified offline. The machine code is only used to check the registration code on this computer; it leaves your computer only when you send it to the author yourself to apply for a code.
+- **The Android app** works the same way: connection profiles and fingerprints are kept only in RAMT's private folder on the phone and passwords are encrypted with the Android Keystore; it connects only to the servers you configured, with no update checks and no analytics ("设置 → 产品介绍" just opens this page in the browser).
 
 ### Passwords and private keys are kept by the operating system's credential protection
 
-- Saved SSH passwords, private keys, key passphrases, remote desktop passwords and the Local API token are all encrypted by the operating system's credential protection: Windows DPAPI, macOS Keychain, Linux Secret Service (GNOME Keyring / KWallet). While the Local API runs, its token is also written to `~/.ramt/api.json` in your home directory (readable only by the current OS user) so local scripts work without configuration; switch this off under **Settings → Local API → Token for local programs** and the file is deleted.
+- Saved SSH passwords, private keys, key passphrases, remote desktop passwords, local client proxy channel passwords and the Local API token are all encrypted by the operating system's credential protection: Windows DPAPI, macOS Keychain, Linux Secret Service (GNOME Keyring / KWallet). While the Local API runs, its token is also written to `~/.ramt/api.json` in your home directory (readable only by the current OS user) so local scripts work without configuration; switch this off under **Manage → Local API → Token for local programs** and the file is deleted.
 - The encrypted data is kept only in RAMT's data folder on this computer. Only the same operating system user on this computer can decrypt it; copied to another computer or user account it cannot be read.
 - **Private keys are not stored separately**: RAMT never creates, copies or saves private key files of its own and never changes your original key file. Key content loaded from a file is kept only in the encrypted form described above.
 - Never written to disk in plain text, and never written to logs, configuration or temporary files. Private keys are only used on this computer to sign the SSH authentication; the key itself is never sent to a server or anywhere else.
@@ -230,6 +264,7 @@ On macOS use `⌘` instead of `Ctrl`.
 | Remote desktop | RDP only goes through the SSH tunnel; the temporary local port listens on `127.0.0.1` only and accepts nothing but its own session; the TLS certificate is confirmed on first use and changes are warned about; the RDP password is stored encrypted, never logged and not included in connection exports |
 | Local API | Listens on `127.0.0.1` only by default; every request needs the access token (stored encrypted, can be regenerated at any time, the old token stops working immediately and open WebSocket connections are closed; while the API runs it is also written to `~/.ramt/api.json`, readable only by the current OS user, for local scripts - can be switched off in Settings); no endpoint hands out the token; requests from web pages are refused. When opened to the LAN (`0.0.0.0`) traffic is unencrypted, so only use that on trusted networks; switch the API off in Settings when you don't need it |
 | Local terminal | Used in the RAMT window only; the Local API cannot open, list or read local terminals. The shell runs as the current OS user and RAMT does not store what is shown in it. The bash forms apply only to the PowerShells opened by RAMT and change neither the execution policy nor PowerShell profiles |
+| Local client proxy | The system service runs as administrator (root) and takes orders only from RAMT run by the OS user who installed it (Windows named pipe / unix socket that other users cannot open); without a connection from RAMT it changes no network settings, and when RAMT quits or crashes it stops at once and restores the network; the Local API cannot control the local client proxy; proxy channel passwords are stored encrypted and not included in connection exports |
 | Registration code | Stored in the local database and verified offline (signature and expiry) every time it is used; not included in connection exports, and importing a backup never overwrites it |
 
 ---
@@ -244,12 +279,14 @@ On macOS use `⌘` instead of `Ctrl`.
 - Occasionally need a server's graphical desktop without opening a remote desktop port to the outside.
 - Want scripts or AI agents to use SSH, SFTP, terminals and file transfers through a local API.
 - Run commands on this computer while working on servers and don't want to switch windows.
+- Want only some programs or sites to use a proxy (for example to reach an internal network through an SSH host) while everything else goes direct.
 - Want a clean tool that just works when you open it.
 
 **Not a fit yet** (these features are missing; if you need them, try [Tabby](https://github.com/Eugeny/tabby), [electerm](https://github.com/electerm/electerm) or [WindTerm](https://github.com/kingToolbox/WindTerm)):
 - Local and remote port forwarding (`-L` / `-R`), X11 forwarding, agent forwarding
 - Other protocols such as Telnet, serial, VNC; the remote desktop transfers no files and no sound
 - WSL, Git Bash, custom shells and split views in local terminals
+- UDP proxying, proxy chains, subscriptions and other proxy protocols such as Shadowsocks in the local client proxy
 - Syncing settings across devices, `rz` / `sz`, broadcast input to several terminals
 
 ---
@@ -284,7 +321,7 @@ With "Fit to window", if the server cannot change its resolution to the window s
 Usually the port is already in use: choose another port and click "Retry". The server must also allow TCP forwarding (OpenSSH allows it by default, `AllowTcpForwarding yes`).
 
 **The Local API says the port is already in use?**
-Usually another RAMT is running (for example the installer and the portable version at the same time). Choose another port in **Settings → Local API**, or switch the API off if you don't use it.
+Usually another RAMT is running (for example the installer and the portable version at the same time). Choose another port in **Manage → Local API**, or switch the API off if you don't use it.
 
 **"Registration required" - I cannot add more connections?**
 Without registration only 1 connection profile can be saved (jump hosts count too). Paste a registration code in **Settings → Registration** to remove the limit; when the code expires the limit applies again, existing connections are not affected.
@@ -294,6 +331,23 @@ A registration code only works on the computer it was issued for, and the machin
 
 **The registration code says "retired" or "revoked"?**
 The author changed the signing key or revoked that license, so the old code is no longer valid. Add the WeChat ID `starsealun` to contact the author for a new code; entering it restores registration.
+
+**A program does not use the proxy although the local client proxy is on?**
+The first enabled rule that matches, from the top, decides - check whether a broader rule comes first; a program is named by its executable file (on Windows e.g. `chrome.exe`, see the "Details" tab of Task Manager). Rules apply to connections made after turning it on or saving, so long-lived connections of a program may need a restart of that program. Only TCP is proxied: UDP from proxied programs is dropped.
+
+**How do I remove the local client proxy's system service after removing RAMT?**
+The Windows installer version and the Linux deb package remove it when uninstalled (if the local client proxy was ever turned on, Windows asks for administrator rights once). The Windows portable version, macOS and the Linux AppImage have no uninstaller; remove it with:
+
+```bash
+# Windows (PowerShell)
+& "$env:ProgramFiles\RAMT NetCore\ramt-netcore.exe" uninstall
+# macOS
+sudo /Library/PrivilegedHelperTools/com.ramt.netcore uninstall
+# Linux
+sudo /usr/local/lib/ramt-netcore/ramt-netcore uninstall
+```
+
+While idle the service changes no network settings, so leaving it on the system does not affect your connection.
 
 **Dragging to the desktop says "Files are ready - drag them out again"?**
 Larger files are first downloaded to a local temporary folder; drag them out once more when that is done. For files over 64 MB, right-click "Download to…" is recommended.

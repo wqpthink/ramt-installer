@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Minimal RAMT local API example: find a host by its name in RAMT, connect,
 # run one command, print its output, close the session.
-# 1. In RAMT: Settings → Local API → copy token.
+# 1. In RAMT: Manage → Local API → copy token.
 # 2. Replace TOKEN and HOST_NAME below.
 # 3. RAMT must be running. Needs curl and jq.
 set -euo pipefail

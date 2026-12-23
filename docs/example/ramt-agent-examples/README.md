@@ -13,7 +13,7 @@ RAMT is an SSH client that holds your configured hosts and credentials. Its loca
 
 1. Install RAMT: https://github.com/wqpthink/ramt-installer/releases
 2. Configure at least one SSH host in RAMT.
-3. In RAMT: Settings → Local API → copy the token. API docs at `http://127.0.0.1:18765/api/v1/openapi.json`.
+3. In RAMT: Manage → Local API → copy the token. API docs at `http://127.0.0.1:18765/api/v1/openapi.json`.
 
 ## Using the checklist
 

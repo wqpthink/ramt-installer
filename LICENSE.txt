@@ -13,15 +13,15 @@ Copyright © 2026 WQPTHINK. All rights reserved.
 请在安装或使用 RAMT 之前仔细阅读本协议。安装、复制或使用 RAMT，即表示您同意本协议的全部条款；如不同意，请不要安装或使用。
 
 一、定义
-1. “本软件”指 RAMT 远程会话管理工具，包括安装版、绿色版、后续更新、随附文档及其他相关材料。
+1. “本软件”指 RAMT 远程会话管理工具，包括安装版、便携版、后续更新、随附文档及其他相关材料。
 2. “作者”指本软件的著作权人 WQPTHINK。
 3. “注册码”指作者签发、用于解除本软件连接配置数量限制的授权码。
 4. “您”指安装或使用本软件的个人或单位。
 
 二、许可
 1. 本软件为闭源软件，作者仅授予您使用本软件的非独占、不可转让、可撤销的许可，本软件的著作权及其他知识产权归作者所有。
-2. 未注册版本：您可以免费使用本软件，但最多只能保存 1 个连接配置（跳板机也计为连接配置），其他功能不受限制。
-3. 注册版本：在注册码的有效期内，连接配置数量不受限制。注册码到期、被移除或被作废后，本软件恢复为未注册版本的限制，已有的连接配置不会被删除。
+2. 未注册版本：您可以免费使用本软件，但最多只能保存 1 个连接配置（跳板机也计为连接配置），且不能开启本地客户端代理，其他功能不受限制。
+3. 注册版本：在注册码的有效期内，连接配置数量不受限制，并可使用本地客户端代理。注册码到期、被移除或被作废后，本软件恢复为未注册版本的限制，已有的连接配置不会被删除，正在运行的本地客户端代理随之停止。
 4. 您可以复制和免费转发未经任何修改的官方安装包，但不得收取费用，也不得附带注册码。
 
 三、注册码
@@ -84,8 +84,8 @@ Please read this Agreement carefully before installing or using RAMT. By install
 
 2. License
 2.1 The Software is closed source. The Author grants You a non-exclusive, non-transferable, revocable license to use the Software. The Author retains all copyright and other intellectual property rights in the Software.
-2.2 Unregistered version: You may use the Software free of charge, but You can save at most 1 connection profile (jump hosts count as connection profiles). All other features are unrestricted.
-2.3 Registered version: while a Registration Code is valid, the number of connection profiles is unlimited. When the code expires, is removed or is revoked, the limits of the unregistered version apply again; existing connection profiles are not deleted.
+2.2 Unregistered version: You may use the Software free of charge, but You can save at most 1 connection profile (jump hosts count as connection profiles) and cannot turn on the Local Client Proxy. All other features are unrestricted.
+2.3 Registered version: while a Registration Code is valid, the number of connection profiles is unlimited and the Local Client Proxy is available. When the code expires, is removed or is revoked, the limits of the unregistered version apply again; existing connection profiles are not deleted and a running Local Client Proxy stops.
 2.4 You may copy and redistribute unmodified official installation packages free of charge. You may not charge for them or include Registration Codes with them.
 
 3. Registration Codes
