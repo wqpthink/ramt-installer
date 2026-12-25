@@ -57,9 +57,9 @@ Get the latest desktop version from the **[Releases page](https://github.com/wqp
 | **macOS** (Intel) | `RAMT-x.y.z-mac-x64.dmg` | `RAMT-x.y.z-mac-x64.zip` |
 | **Linux** (x64, Debian / Ubuntu etc.) | `RAMT-x.y.z-linux-amd64.deb` | `RAMT-x.y.z-linux-x86_64.AppImage` (data is kept in `ramt-data/` next to it) |
 | **Linux** (ARM64) | `RAMT-x.y.z-linux-arm64.deb` | `RAMT-x.y.z-linux-arm64.AppImage` |
-| **Android 10 or later** (ARM64 phones) | [`RAMT-android-0.1.0-arm64.apk`](https://github.com/wqpthink/ramt-installer/releases/download/android-v0.1.0/RAMT-android-0.1.0-arm64.apk) | — |
+| **Android 10 or later** (ARM64 phones) | [`RAMT-android-0.1.2-arm64.apk`](https://github.com/wqpthink/ramt-installer/releases/download/android-v0.1.2/RAMT-android-0.1.2-arm64.apk) | — |
 
-The Android app is released on its own, with its own version: its releases are the ones tagged `android-v…` on the [Releases page](https://github.com/wqpthink/ramt-installer/releases); the newest is **[RAMT Android 0.1.0](https://github.com/wqpthink/ramt-installer/releases/tag/android-v0.1.0)**.
+The Android app is released on its own, with its own version: its releases are the ones tagged `android-v…` on the [Releases page](https://github.com/wqpthink/ramt-installer/releases); the newest is **[RAMT Android 0.1.2](https://github.com/wqpthink/ramt-installer/releases/tag/android-v0.1.2)**.
 
 **Updates**: the Windows installer version and the Linux AppImage update with one click inside the app; macOS, deb and the Windows portable version open the download page - install the new version over the old one, your data is kept (for the Windows portable version, unpack the new zip over the old folder; `ramt-data/` stays). On Android, install the new APK over the old app; connections and settings on the phone are kept.
 

@@ -65,9 +65,9 @@
 | **macOS**（Intel） | `RAMT-x.y.z-mac-x64.dmg` | `RAMT-x.y.z-mac-x64.zip` |
 | **Linux**（x64，Debian / Ubuntu 等） | `RAMT-x.y.z-linux-amd64.deb` | `RAMT-x.y.z-linux-x86_64.AppImage`（数据保存在同目录 `ramt-data/`） |
 | **Linux**（ARM64） | `RAMT-x.y.z-linux-arm64.deb` | `RAMT-x.y.z-linux-arm64.AppImage` |
-| **Android 10 及以上**（ARM64 手机） | [`RAMT-android-0.1.0-arm64.apk`](https://github.com/wqpthink/ramt-installer/releases/download/android-v0.1.0/RAMT-android-0.1.0-arm64.apk) | — |
+| **Android 10 及以上**（ARM64 手机） | [`RAMT-android-0.1.2-arm64.apk`](https://github.com/wqpthink/ramt-installer/releases/download/android-v0.1.2/RAMT-android-0.1.2-arm64.apk) | — |
 
-Android 手机版单独发布，有自己的版本号：[Releases 页面](https://github.com/wqpthink/ramt-installer/releases) 中标签为 `android-v…` 的就是手机版，当前最新是 **[RAMT Android 0.1.0](https://github.com/wqpthink/ramt-installer/releases/tag/android-v0.1.0)**。
+Android 手机版单独发布，有自己的版本号：[Releases 页面](https://github.com/wqpthink/ramt-installer/releases) 中标签为 `android-v…` 的就是手机版，当前最新是 **[RAMT Android 0.1.2](https://github.com/wqpthink/ramt-installer/releases/tag/android-v0.1.2)**。
 
 **自动更新**：Windows 安装版和 Linux AppImage 发现新版本后可以在应用内一键更新；macOS、deb 和 Windows 便携版会打开下载页，下载新版本覆盖安装即可，数据不受影响（Windows 便携版把新的 zip 解压到原来的文件夹覆盖，`ramt-data/` 会保留）。Android 版下载新的 APK 直接覆盖安装，手机里的连接和设置会保留。
 
