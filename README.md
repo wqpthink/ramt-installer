@@ -145,7 +145,7 @@ $env:HTTPS_PROXY = 'http://127.0.0.1:1080'      # Windows PowerShell
 Browsers, database clients, Proxifier, Clash and similar tools can point to this port as well, and it can serve as a proxy server of the local client proxy below.
 
 ### Client proxy (registered version)
-Open **Manage → Client proxy**. Set up Channels first, then Rules. Channel edits and list actions are saved automatically. Click **Save** in the rule editor. The switch at the top right turns the proxy on or off.
+Open **Manage → Client proxy**. Set up Channels first, then Rules. Channel edits and list actions are saved automatically. Click **Save** in the rule editor. The switch next to the title turns the whole client proxy on or off.
 
 - **Channels** — Click + below the list to add a SOCKS5, HTTP or HTTPS server. Edit it in place. You can use a RAMT tunnel such as 127.0.0.1:1080. To remove a channel, reassign any rules using it and click the trash icon on its row.
 - **Rules** — Click + to add, double-click to edit, drag to reorder, or click the trash icon to delete. The first enabled match wins. Double-click the fixed Default row to change the action for unmatched connections.
