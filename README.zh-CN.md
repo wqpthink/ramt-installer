@@ -65,9 +65,9 @@
 | **macOS**（Intel） | `RAMT-x.y.z-mac-x64.dmg` | `RAMT-x.y.z-mac-x64.zip` |
 | **Linux**（x64，Debian / Ubuntu 等） | `RAMT-x.y.z-linux-amd64.deb` | `RAMT-x.y.z-linux-x86_64.AppImage`（数据保存在同目录 `ramt-data/`） |
 | **Linux**（ARM64） | `RAMT-x.y.z-linux-arm64.deb` | `RAMT-x.y.z-linux-arm64.AppImage` |
-| **Android 10 及以上**（ARM64 手机） | [`RAMT-android-0.1.2-arm64.apk`](https://github.com/wqpthink/ramt-installer/releases/download/android-v0.1.2/RAMT-android-0.1.2-arm64.apk) | — |
+| **Android 10 及以上、鸿蒙**（ARM64 手机和平板） | [`RAMT-android-0.1.3-arm64.apk`](https://github.com/wqpthink/ramt-installer/releases/download/android-v0.1.3/RAMT-android-0.1.3-arm64.apk) | — |
 
-Android 手机版单独发布，有自己的版本号：[Releases 页面](https://github.com/wqpthink/ramt-installer/releases) 中标签为 `android-v…` 的就是手机版，当前最新是 **[RAMT Android 0.1.2](https://github.com/wqpthink/ramt-installer/releases/tag/android-v0.1.2)**。
+Android 手机版单独发布，有自己的版本号：[Releases 页面](https://github.com/wqpthink/ramt-installer/releases) 中标签为 `android-v…` 的就是手机版，当前最新是 **[RAMT Android 0.1.3](https://github.com/wqpthink/ramt-installer/releases/tag/android-v0.1.3)**。
 
 **自动更新**：Windows 安装版和 Linux AppImage 发现新版本后可以在应用内一键更新；macOS、deb 和 Windows 便携版会打开下载页，下载新版本覆盖安装即可，数据不受影响（Windows 便携版把新的 zip 解压到原来的文件夹覆盖，`ramt-data/` 会保留）。Android 版下载新的 APK 直接覆盖安装，手机里的连接和设置会保留。
 
@@ -195,11 +195,11 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:18765/api/v1/hosts
 - **SSH 隧道**：在手机上开一个只监听本机 `127.0.0.1` 的 SOCKS5 端口（等同 `ssh -D`），手机上的其他应用和远程桌面都可以使用。
 - **远程桌面**：选择一条隧道，填写跳板机能访问到的远程电脑地址，就能经 SSH 进入内网电脑的远程桌面，支持 Windows，以及装有 xrdp 或 GNOME 远程桌面的 Linux（图形模式自动选择，并按桌面记住）；隧道没有启动时，连接时自动建立，退出桌面后结束。手机已经能直接访问远程电脑（例如连着公司 VPN）时，可以选「直连」。
 - **触控**：手指点在哪里，鼠标就作用在哪里。轻点是左键，连点两下是双击；单指拖动是按住左键拖拽（拖滚动条、窗口、选中文字）；按住半秒、手机振动后松手是右键；双指一起滑动是鼠标滚轮，快速划动后会继续滚动一段；双指张开、捏合缩放画面。菜单里的问号随时查看全部手势。
-- **菜单**：SSH 终端和远程桌面使用同一个浮动菜单，贴在屏幕边上（竖屏在底部、横屏在右侧），几秒后收起成一根短横条，轻点展开，按住拖动可以移到任意一条边。菜单中有键盘、Esc、Tab、退格、回车、横屏 / 竖屏和断开；远程桌面另有粘贴（发送 Ctrl+V，粘贴在远程桌面里复制的内容）、适应屏幕和操作说明。
+- **菜单**：SSH 终端和远程桌面使用同一个浮动菜单，贴在屏幕边上（竖屏在底部、横屏在右侧），几秒后收起成一根短横条，轻点展开，按住拖动可以移到任意一条边。连接后默认横屏。菜单中有键盘、Esc、Tab、退格、回车、横屏 / 竖屏和断开；远程桌面另有粘贴（发送 Ctrl+V，粘贴在远程桌面里复制的内容）、适应屏幕和操作说明。
 - **切到后台不断开**：连接期间以前台服务运行，切到其他应用后 SSH 终端、远程桌面和隧道保持连接，切回来接着用；手机的省电管理仍然切断了远程桌面时，回到画面后自动重新连接。会话期间屏幕保持常亮。
 - **省流量**：远程桌面按慢速网络连接（关闭桌面壁纸和菜单动画，Windows 和 xrdp 使用 16 位色），减少手机网络下的数据量。
 - **数据与安全**：连接配置和指纹保存在应用的私有目录，密码由 Android Keystore 加密保存；私钥不保存，每次连接时粘贴。首次连接时核对 SSH 主机指纹和远程桌面证书指纹。手机上的配置不与电脑同步。
-- **要求**：Android 10 及以上的 ARM64 手机，需要 Android System WebView，不需要 Google Play 服务；暂不支持纯血鸿蒙（HarmonyOS NEXT）。手机版没有资源区（SFTP）、本地终端、本地客户端代理和本地 API，也不控制手机的 VPN。
+- **要求**：Android 10 及以上的 ARM64 手机或平板，需要系统 WebView，不需要 Google Play 服务；也可以安装在鸿蒙 3 等能安装 Android 应用的鸿蒙系统上，暂不支持纯血鸿蒙（HarmonyOS NEXT）。手机版没有资源区（SFTP）、本地终端、本地客户端代理和本地 API，也不控制手机的 VPN。
 
 ### 注册
 - 未注册时可以保存 **1 个连接配置**（跳板机也算一个）；打开连接后的终端、资源区、远程桌面、上传下载、代理隧道、服务器资源监控、本地 API 等功能全部可用。**本地客户端代理**为注册版功能，未注册时可以填写配置，不能开启。
